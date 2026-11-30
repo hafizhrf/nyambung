@@ -1,0 +1,48 @@
+{
+  "name": "chat",
+  "description": "Chat pop: tiny eighth-duty square chirp 800 -> 1600 Hz.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.125,
+      "freq": [
+        [
+          0,
+          783.99
+        ],
+        [
+          0.025,
+          1567.98
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.008,
+        "release": 0.03,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0
+    }
+  ],
+  "master": {
+    "lufs": -22,
+    "peak_db": -1,
+    "highpass": 300
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.02,
+      0.07
+    ]
+  }
+}

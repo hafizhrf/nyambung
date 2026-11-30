@@ -356,7 +356,8 @@ test('guess updates stay in place and sound can be muted persistently', async ({
   expect(stability).toMatchObject({ sameBoard: true, faded: false, navigations: 0 });
   expect(stability.shift).toBeLessThan(1);
   await expect(page.locator('.next-button')).toBeFocused();
-  await expect.poll(() => page.evaluate(() => (window as any).__audioStarts.some((sound: any) => sound.rate > 1))).toBe(true);
+  // A perfect answer plays the long 'perfect' jingle (about 0.7 s), not the short tap or submit blips.
+  await expect.poll(() => page.evaluate(() => (window as any).__audioStarts.some((sound: any) => sound.duration > .6))).toBe(true);
   await page.getByRole('button', { name:'Pengaturan' }).click();
   const soundButton = page.getByRole('button', { name: 'Suara', exact: true });
   await soundButton.click();
@@ -577,7 +578,8 @@ test('random mode resumes independently and can be played again', async ({ page 
   const dailyButton = page.getByRole('button', { name:'Main', exact:true });
   const randomButton = page.getByRole('button', { name:'Random Play', exact:true });
   const dailyBox = await dailyButton.boundingBox(), randomBox = await randomButton.boundingBox();
-  expect(randomBox!.y).toBeGreaterThan(dailyBox!.y + dailyBox!.height);
+  // Daily and Acak are separate cards: beside each other on desktop, stacked on narrow screens.
+  expect(randomBox!.x >= dailyBox!.x + dailyBox!.width || randomBox!.y >= dailyBox!.y + dailyBox!.height).toBe(true);
   expect(await randomButton.evaluate(el => getComputedStyle(el).color)).not.toBe(await dailyButton.evaluate(el => getComputedStyle(el).color));
   await randomButton.click();
   const firstId = await page.evaluate(async () => (await (await fetch('/api/random')).json()).run.id as string);
@@ -678,7 +680,7 @@ for(const score of [600,990]) {
       await expect(branch.locator('.flow-progress')).toHaveCount(1);
       await expect(branch.locator('.flow-progress')).toHaveAttribute('stroke-dasharray','.375 .625');
       await expect(branch.locator('g[mask]')).toHaveCount(0);
-      await expect(branch.locator('.flow-base')).toHaveAttribute('stroke','#35304d');
+      await expect(branch.locator('.flow-base')).toHaveAttribute('stroke','#2e2850');
       await expect(page.locator('.clue-strength').nth(i)).toHaveText(`${Math.round(value*100)}% terhubung`);
     }
     await expect(page.locator('.connection-board')).toHaveAttribute('data-reward',score===990?'blue':'none');
@@ -711,7 +713,7 @@ test('perfect answer shakes the cards briefly and respects reduced motion', asyn
  await expect.poll(()=>page.locator('.clue').first().evaluate(el=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).m41))).toBe(0);
  await expect(page.locator('.connection-board')).toHaveAttribute('data-reward','green');
  await expect(page.locator('.answer-node strong')).toHaveCSS('color','rgb(142, 224, 122)');
- await expect(page.locator('.clue').first()).toHaveCSS('background-color','rgb(21, 33, 23)');
+ await expect(page.locator('.clue').first()).toHaveCSS('background-color','rgb(19, 36, 21)');
  await expect(page.locator('.score-block strong')).toHaveCSS('color','rgb(142, 224, 122)');
  await page.mouse.move(0,0);
  await expect(page.locator('.next-button')).toHaveCSS('background-color','rgb(142, 224, 122)');

@@ -1,0 +1,79 @@
+{
+  "name": "countdown_tick",
+  "description": "Countdown beep: square A5, 70 ms.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 880.0,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.02,
+        "release": 0.08,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 440.0,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.02,
+        "release": 0.08,
+        "curve": 3
+      },
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.0005,
+        "hold": 0.001,
+        "release": 0.008,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "highpass",
+          "cutoff": 3000
+        },
+        {
+          "type": "lowpass",
+          "cutoff": 9000
+        }
+      ],
+      "gain_db": -12,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -16,
+    "peak_db": -1,
+    "highpass": 150
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.08,
+      0.14
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+/* Gameplay HUD and the five stage cartridge slots. */
+.game-page { width:100%; max-width:800px; height:auto; max-height:100%; min-height:0; margin:var(--game-offset,0px) auto 0; align-self:start; display:grid; grid-template-rows:36px 44px minmax(0,1fr); gap:10px; }
+.arcade-hud { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; }
+.game-context { display:flex; align-items:center; gap:6px; min-width:0; }
+.game-mode { color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+.total-pill { display:flex; align-items:baseline; gap:6px; white-space:nowrap; border:2px solid var(--gold-deep); background:#1f1a12; box-shadow:inset 2px 2px 0 #0006; padding:7px 10px; color:var(--gold); font-size:14px; }
+.total-pill b { font-weight:400; }
+.total-pill small { color:var(--muted); font-size:11px; }
+.game-heading { text-align:center; }
+.round-title { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.round-count { color:var(--gold); font-size:14px; }
+.round-count>span { color:var(--muted); font-size:10px; }
+.stage-progress { display:flex; gap:6px; margin:10px 0 0; width:100%; }
+.stage-progress>div { flex:1; }
+.stage-progress span { display:grid; place-items:center; height:14px; font-size:8px; font-weight:700; color:var(--muted); background:var(--field); border:2px solid var(--line); box-shadow:inset 2px 2px 0 #0008; }
+.stage-progress .current span { color:#1a1206; background:var(--gold); border-color:var(--gold-soft); box-shadow:inset -2px -2px 0 #0003,0 0 10px #f2c14e66; }
+.stage-progress .done span { color:#0c1a0a; background:var(--green); border-color:#c8f4b5; box-shadow:inset -2px -2px 0 #0003; }
+/* The board is a perfboard: a dot grid that the cables are patched across. */
+.game-paper { position:relative; min-height:0; padding:24px; display:flex; flex-direction:column; justify-content:flex-start; gap:12px; background:radial-gradient(circle at 6px 6px,#ffffff10 1.2px,transparent 1.8px) 0 0/12px 12px,var(--paper); }
+.connection-board { position:relative; flex:none; }
+.clue-grid { display:flex; justify-content:space-evenly; gap:24px; }
+.clue-branch { flex:1; min-width:0; max-width:240px; text-align:center; }
+/* Clues are keycaps; the notch on the bottom edge is the socket the cable leaves from. */
+.clue { position:relative; --clue-color:var(--green); --clue-deep:var(--green-deep); padding:10px 8px 8px; border:2px solid var(--clue-deep); background:color-mix(in srgb,var(--clue-color) 9%,var(--field)); box-shadow:inset 2px 2px 0 color-mix(in srgb,var(--clue-color) 22%,transparent),inset -2px -2px 0 #0009,0 4px 0 color-mix(in srgb,var(--clue-deep) 70%,#000); }
+.clue::after { content:''; position:absolute; left:50%; bottom:-8px; width:10px; height:6px; translate:-50% 0; background:var(--clue-deep); box-shadow:inset 0 -2px 0 #0006; }
+.clue-1 { --clue-color:var(--purple); --clue-deep:var(--purple-deep); }
+.clue-2 { --clue-color:var(--gold); --clue-deep:var(--gold-deep); }
+.fit-word { min-width:0; white-space:nowrap; word-break:normal; overflow-wrap:normal; }
+.clue strong { display:block; color:var(--clue-color); font-size:26px; line-height:1.15; white-space:nowrap; overflow-wrap:normal; }
+.clue-strength { display:block; min-height:12px; margin-top:4px; font-size:9px; line-height:1.2; color:var(--muted); }
+.three-clues .clue-grid { gap:10px; }
+.three-clues .clue-branch { max-width:none; }
+.three-clues .clue strong { font-size:24px; }
+.connection-branches { height:32px; }
+.connection-branches svg { display:block; width:100%; height:100%; overflow:visible; }
+.flow-base { stroke:var(--line); }
+.flow-pulse { animation:flow-travel 3s steps(16,end) infinite; }
+@keyframes flow-travel { to { stroke-dashoffset:calc(-1 * var(--flow-steps)); } }
+.answer-node { display:flex; align-items:center; justify-content:center; width:min(280px,80%); min-height:60px; margin:0 auto; position:relative; z-index:1; text-align:center; padding:6px; border:2px dashed var(--gold-deep); background:#16120c; box-shadow:inset 2px 2px 0 #0009; }
+.answer-node.answered { border-style:solid; border-color:var(--gold); background:#241c0d; box-shadow:inset 2px 2px 0 #fff2,inset -2px -2px 0 #0008,0 4px 0 var(--gold-deep),0 0 18px #f2c14e33; }
+.answer-node strong { display:block; width:100%; font-size:28px; line-height:1.15; color:var(--gold); white-space:nowrap; overflow-wrap:normal; }
+.reward-label { display:block; text-align:center; min-height:16px; line-height:16px; margin:6px 0 0; font-size:11px; font-weight:600; color:var(--blue); }
+.reward-ring { position:absolute; inset:-6px; border:2px solid var(--blue); opacity:0; pointer-events:none; }
+.reward-rays { position:absolute; inset:-20px -26px; width:calc(100% + 52px); height:calc(100% + 40px); opacity:0; pointer-events:none; }
+.perfect-board .answer-node,.perfect-board .clue { border-color:var(--green); background:#132415; }
+.perfect-board .answer-node strong,.perfect-board .reward-label { color:var(--green); }
+.perfect-board .reward-ring { border-color:var(--green); }
+.answer-form,.stage-result { flex-shrink:0; width:100%; max-width:640px; min-height:120px; margin:0 auto; border-top:2px dotted var(--line); padding-top:16px; }
+.input-wrap { display:flex; align-items:center; padding:4px; gap:8px; border:2px solid var(--purple-deep); background:var(--field); box-shadow:inset 2px 2px 0 #0009; }
+.input-wrap:focus-within { border-color:var(--purple); box-shadow:inset 2px 2px 0 #0009,0 0 0 2px #b49cff33; }
+.input-wrap input { width:100%; flex:1; min-width:0; padding:8px 10px; border:0; background:none; font-size:20px; font-weight:600; min-height:44px; color:var(--ink); }
+.input-wrap input:focus-visible { outline:none; }
+.input-wrap input::placeholder { color:#6f6694; font-weight:400; }
+.input-wrap .primary-button { min-width:42px; min-height:40px; padding:8px 12px; box-shadow:none; }
+.input-error { border-color:var(--red); }
+.input-meta { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:10px; }
+.enter-hint { color:var(--muted); font-size:10px; font-family:inherit; }
+.input-meta .text-button { font-size:11px; }
+.answer-morph-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:14px; color:#1a1206; font-size:12px; font-weight:600; }
+.answer-morph-label svg { width:18px; height:18px; }
+.stage-result { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px 20px; }
+.score-block { container-type:inline-size; min-width:0; text-align:center; }
+.score-block strong { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:clamp(18px,17cqw,36px); line-height:1.2; color:var(--gold); }
+.score-block>.micro { margin-bottom:6px; }
+.score-block strong>span { display:block; white-space:nowrap; }
+.score-block small { display:block; white-space:nowrap; font-size:10px; line-height:1.3; color:var(--muted); }
+.result-meta { grid-column:1/-1; min-width:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:8px; border-top:2px dotted var(--line); }
+.rank-note { min-width:0; font-size:11px; color:var(--muted); margin:0; line-height:1.4; }
+.rank-note>span { display:block; }
+.rank-total { margin-top:2px; font-size:9px; }
+.top-answers-trigger { flex:none; margin-left:auto; min-height:32px; padding:6px 0; gap:6px; font-size:11px; }
+.rank-note b { color:var(--purple); font-weight:700; }
+.best-answer { border-left:2px dotted var(--line); padding-left:16px; min-width:0; }
+.best-answer>strong { display:block; font-size:26px; line-height:1.2; color:var(--green); overflow-wrap:anywhere; }
+.best-answer p { font-size:11px; color:var(--muted); margin:4px 0; line-height:1.4; }
+.next-button { grid-column:1 / -1; width:100%; max-width:min(240px,65%); margin:4px auto 0; min-height:40px; padding:9px 16px; }
+.game-paper:has(.perfect-board) .score-block strong { color:var(--green); }
+.game-paper:has(.perfect-board) .next-button { background:var(--green); border-color:var(--green); box-shadow:0 4px 0 var(--perfect-shadow); }
+.game-paper:has(.perfect-board) .next-button:hover { background:#b4f29e; }
+.game-footnote { display:none; }
+/* Answer rankings are fetched only when the completed-round dialog is opened. */
+.top-answers-intro,.top-answers-own { font-size:11px; line-height:1.6; color:var(--muted); margin:0 0 16px; }
+.top-answers-own { padding-top:14px; margin:16px 0 0; border-top:1px dotted var(--line); }
+.top-answers-own strong { color:var(--green); font-weight:700; }
+.top-answers-list { display:grid; gap:8px; list-style:none; padding:0; margin:0; }
+.top-answers-list li { display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 12px; border:2px solid var(--line); background:var(--field); box-shadow:inset 2px 2px 0 #0007; }
+.top-answers-list li:first-child { border-color:var(--gold-deep); }
+.top-answers-list li[data-own='true'] { border-color:var(--green); background:#132415; }
+.top-answer-number { font-size:11px; font-weight:700; color:var(--purple); }
+.top-answer-word { min-width:0; font-size:clamp(12px,3cqw,15px); line-height:1.3; overflow-wrap:anywhere; }
+.top-answers-list li:first-child .top-answer-word { color:var(--gold); }
+.top-answer-word>small { display:block; color:var(--green); font-size:9px; font-weight:400; margin-top:2px; }
+.top-answers-list strong { color:var(--gold); font-size:clamp(11px,3.4cqw,14px); text-align:right; white-space:nowrap; }
+.top-answers-list strong>small { display:block; margin-top:5px; font-family:var(--font-ui); font-size-adjust:var(--ui-adjust); font-size:8px; color:var(--muted); }
+@container app (max-height:650px) {
+ main:has(.game-page) { padding-bottom:2px; }
+ .game-paper .stage-result { row-gap:4px; }
+ .score-block>.micro { margin-bottom:3px; }
+ .score-block strong { gap:3px; }
+ .result-meta { padding-top:4px; gap:8px; }
+ .result-meta .rank-note { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; font-size:8px; line-height:1.4; }
+ .rank-total { margin-top:0; font-size:8px; }
+ .top-answers-trigger { min-height:26px; font-size:8px; padding:4px 0; }
+}
+@container app (max-height:480px) {
+ .result-meta .rank-note,.rank-total { font-size:7px; }
+ .top-answers-trigger { min-height:24px; }
+}
+/* Wide screens: the next button shares the rank row, so the result is no taller than the input it replaces. */
+@media(min-width:601px) {
+ .stage-result { grid-template-areas:'score best' 'meta next'; row-gap:12px; }
+ .stage-result .score-block { grid-area:score; }
+ .stage-result .best-answer { grid-area:best; }
+ .stage-result .result-meta { grid-area:meta; flex-wrap:wrap; gap:4px 12px; }
+ .stage-result .top-answers-trigger { margin-left:0; }
+ .stage-result .next-button { grid-area:next; align-self:end; width:100%; max-width:none; margin:0; }
+}

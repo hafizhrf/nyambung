@@ -1,0 +1,58 @@
+{
+  "name": "timer_warn",
+  "description": "Last-5-seconds tick: soft triangle C5 with tiny noise edge, very short and quiet so repeats are not annoying.",
+  "layers": [
+    {
+      "wave": "triangle",
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.01,
+        "release": 0.04,
+        "curve": 3
+      },
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.0005,
+        "hold": 0.001,
+        "release": 0.008,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "highpass",
+          "cutoff": 2000
+        },
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": -18,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -24,
+    "peak_db": -1,
+    "highpass": 200
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.03,
+      0.08
+    ]
+  }
+}

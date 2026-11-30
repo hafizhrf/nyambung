@@ -1,0 +1,91 @@
+{
+  "name": "join",
+  "description": "Player joined: friendly triangle+square C5 -> G5, softer and longer than toggle.",
+  "layers": [
+    {
+      "wave": "triangle",
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.02,
+        "curve": 2.5
+      },
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.18,
+        "curve": 2.5
+      },
+      "gain_db": 0,
+      "at": [
+        0.1
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.02,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 5000
+        }
+      ],
+      "gain_db": -12,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 1567.98,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.18,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 5000
+        }
+      ],
+      "gain_db": -12,
+      "at": [
+        0.1
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -18,
+    "peak_db": -1,
+    "highpass": 200
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.25,
+      0.4
+    ]
+  }
+}

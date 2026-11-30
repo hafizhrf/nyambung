@@ -1,0 +1,133 @@
+{
+  "name": "life_lost",
+  "description": "Lose a life: square G4-E4-C4 quick fall with pitch droop, noise burst at the start.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": [
+        [
+          0,
+          392.0
+        ],
+        [
+          0.06,
+          392.0
+        ],
+        [
+          0.06,
+          329.63
+        ],
+        [
+          0.12,
+          329.63
+        ],
+        [
+          0.12,
+          261.63
+        ],
+        [
+          0.25,
+          222.38549999999998
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.17,
+        "release": 0.08,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 4000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": [
+        [
+          0,
+          196.0
+        ],
+        [
+          0.06,
+          196.0
+        ],
+        [
+          0.06,
+          164.81
+        ],
+        [
+          0.12,
+          164.81
+        ],
+        [
+          0.12,
+          130.81
+        ],
+        [
+          0.25,
+          111.1885
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.17,
+        "release": 0.08,
+        "curve": 2.5
+      },
+      "gain_db": -6,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.0005,
+        "hold": 0.01,
+        "release": 0.05,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "highpass",
+          "cutoff": 800
+        },
+        {
+          "type": "lowpass",
+          "cutoff": 5000
+        }
+      ],
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -15,
+    "peak_db": -1,
+    "highpass": 100
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.22,
+      0.35
+    ],
+    "centroid": [
+      300,
+      2500
+    ]
+  }
+}

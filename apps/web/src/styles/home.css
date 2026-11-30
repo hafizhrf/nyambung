@@ -1,0 +1,68 @@
+/* Home: a game-select screen. The marquee names the cabinet; Daily is the big cartridge. */
+.daily-lobby { position:relative; width:min(100%,920px); margin:auto; display:grid; gap:28px; }
+.lobby-marquee { display:grid; justify-items:center; gap:12px; text-align:center; }
+.start-logo { margin:0; color:var(--gold); font-size:clamp(32px,6.2vw,60px); line-height:1; letter-spacing:2px; text-shadow:0 4px 0 var(--gold-deep),0 8px 0 #3b2a0c; white-space:nowrap; }
+.start-logo>span { display:inline-block; }
+.start-logo>.logo-sign { color:var(--green); text-shadow:0 4px 0 var(--green-deep),0 8px 0 #18301a; }
+html[data-crt='on'] .start-logo { text-shadow:0 4px 0 var(--gold-deep),0 8px 0 #3b2a0c,0 0 24px #f2c14e55; }
+.lobby-cards { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-auto-rows:minmax(0,auto); gap:16px; }
+.lobby-card { --card-accent:var(--purple); position:relative; min-width:0; display:flex; flex-direction:column; gap:12px; padding:20px; border:2px solid var(--line-strong); background:var(--paper); box-shadow:var(--bevel),var(--drop); }
+.lobby-card-daily { --card-accent:var(--gold); grid-row:span 2; justify-content:flex-end; gap:16px; padding:24px; border-color:var(--gold); background:radial-gradient(circle at 6px 6px,#ffffff10 1.2px,transparent 1.8px) 0 0/12px 12px,linear-gradient(160deg,#2a2140,var(--paper) 55%); }
+.lobby-card-mabar { --card-accent:var(--green); }
+.lobby-card-head { display:grid; gap:10px; }
+.lobby-card-title { margin:0; color:var(--card-accent); font-size:16px; line-height:1.3; }
+.lobby-card-daily .lobby-card-title { font-size:clamp(22px,3vw,30px); }
+.lobby-date { color:var(--ink); font-size:13px; font-weight:600; }
+.lobby-card-text { margin:0; color:var(--muted); font-size:12.5px; line-height:1.45; max-width:42ch; }
+.lobby-card-text strong { color:var(--gold); font-family:var(--font-display); font-size-adjust:none; font-weight:400; font-size:.85em; }
+.lobby-card>button,.lobby-card-actions { margin-top:auto; }
+.lobby-card-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.lobby-card .primary-button,.lobby-card .secondary-button { justify-content:space-between; min-height:48px; font-size:13px; }
+.lobby-play { flex:1 1 200px; }
+.lobby-card-mabar .secondary-button { color:var(--green); border-color:var(--green-deep); }
+.lobby-card-mabar .secondary-button:hover:not(:disabled) { border-color:var(--green); background:#1c2c22; }
+.lobby-card .archive-trigger { font-size:12px; }
+.lobby-demo,.daily-lobby>.error-message,.daily-lobby>.card-message { margin:0; text-align:center; font-size:11px; color:var(--muted); }
+.daily-lobby>.error-message { color:var(--red); text-align:left; }
+@media(max-width:700px) {
+ .daily-lobby { width:min(100%,460px); gap:20px; }
+ .lobby-cards { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .lobby-card-daily { grid-row:auto; padding:18px; }
+ .lobby-card { padding:16px; gap:10px; }
+ .lobby-card:not(.lobby-card-daily) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 12px; }
+ .lobby-card:not(.lobby-card-daily) .lobby-card-text { grid-column:1; font-size:11px; }
+ .lobby-card:not(.lobby-card-daily)>button { grid-column:2; grid-row:1/span 2; margin:0; min-height:44px; padding:10px 14px; font-size:12px; }
+}
+@container app (max-height:650px) {
+ .daily-lobby { gap:14px; }
+ .start-logo { font-size:clamp(28px,5vw,44px); }
+ .lobby-card { padding:12px 14px; }
+ .lobby-card:not(.lobby-card-daily) .lobby-card-text { display:none; }
+}
+@container app (max-height:520px) {
+ .daily-lobby { gap:10px; }
+ .start-logo { font-size:24px; text-shadow:0 3px 0 var(--gold-deep); }
+ .lobby-card-daily .lobby-card-text { display:none; }
+ .lobby-cards { gap:8px; }
+}
+/* Today's five rounds as cartridge lamps: lit green when answered, gold for the next one. */
+.lobby-progress { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:auto; }
+.lobby-progress span { display:grid; place-items:center; height:36px; border:2px solid var(--line); background:var(--field); box-shadow:inset 2px 2px 0 #0008; color:var(--muted); font-family:var(--font-display); font-size-adjust:none; font-size:12px; }
+.lobby-progress [data-state='done'] { border-color:#c8f4b5; background:var(--green); color:#0c1a0a; box-shadow:inset -2px -2px 0 #0003; }
+.lobby-progress [data-state='skipped'] { border-color:var(--line-strong); background:var(--raised); color:var(--muted); }
+.lobby-progress [data-state='current'] { border-color:var(--gold); color:var(--gold); box-shadow:inset 2px 2px 0 #0008,0 0 10px #f2c14e44; }
+.lobby-progress+.lobby-card-actions { margin-top:0; }
+@media(max-width:700px) { .lobby-progress span { height:24px; font-size:10px; } }
+@container app (max-height:650px) { .lobby-progress { display:none; } }
+/* While Daily loads, the five lamps sweep left to right instead of sitting empty. */
+@keyframes lamp-sweep { 0%,19% { border-color:var(--gold-deep); background:#241c0d; } 20%,100% { border-color:var(--line); background:var(--field); } }
+.lobby-progress[data-loading] span { color:transparent; }
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-motion='off']) .lobby-progress[data-loading] span { animation:lamp-sweep 1s steps(1,end) infinite; }
+ html:not([data-motion='off']) .lobby-progress[data-loading] span:nth-child(2) { animation-delay:.2s; }
+ html:not([data-motion='off']) .lobby-progress[data-loading] span:nth-child(3) { animation-delay:.4s; }
+ html:not([data-motion='off']) .lobby-progress[data-loading] span:nth-child(4) { animation-delay:.6s; }
+ html:not([data-motion='off']) .lobby-progress[data-loading] span:nth-child(5) { animation-delay:.8s; }
+}
+.lobby-card-title .pixel-loader { margin-left:.3em; }
+.lobby-card button .pixel-loader { color:currentColor; }

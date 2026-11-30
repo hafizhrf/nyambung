@@ -1,0 +1,95 @@
+{
+  "name": "invalid",
+  "description": "Word rejected: soft low buzz, quarter-duty square E3 -> C3, low-passed so it is not harsh.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 164.81,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.015,
+        "curve": 1.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 2200
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 130.81,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.1,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 1800
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.09
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 329.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.015,
+        "curve": 2.5
+      },
+      "gain_db": -8,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 261.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.1,
+        "curve": 2.5
+      },
+      "gain_db": -8,
+      "at": [
+        0.09
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -17,
+    "peak_db": -1,
+    "highpass": 90
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.18,
+      0.32
+    ],
+    "centroid": [
+      200,
+      1500
+    ]
+  }
+}

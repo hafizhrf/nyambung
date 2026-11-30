@@ -185,9 +185,9 @@ for (const mode of ["quick", "word", "chain"])
         const field=waiting.getByRole('textbox',{name:'Jawaban mabar'});
         await field.evaluate(el=>{const node=el as HTMLInputElement,animate=node.animate.bind(node);node.animate=(...args)=>{node.dataset.shakes=String(Number(node.dataset.shakes??0)+1);return animate(...args);};});
         const beforeRetry=(await g.snapshot()).match!;
-        await field.fill('rumah');await waiting.getByRole('button',{name:'Kirim',exact:true}).click();
+        await field.fill(initialWord);await waiting.getByRole('button',{name:'Kirim',exact:true}).click();
         await expect(waiting.getByRole('alert')).toContainText('sudah dipakai');
-        await expect(field).toHaveValue('rumah');await expect(field).toBeFocused();
+        await expect(field).toHaveValue(initialWord);await expect(field).toBeFocused();
         await expect(field).toHaveAttribute('aria-invalid','true');await expect(field).toHaveAttribute('data-shakes','1');
         expect((await g.snapshot()).match!.lives).toEqual(beforeRetry.lives);
         expect((await g.snapshot()).match!.deadline).toBe(beforeRetry.deadline);

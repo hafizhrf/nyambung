@@ -6,6 +6,10 @@ export function PixelIcon({name}:{name:keyof typeof glyphs}) {
   const [x,y]=glyphs[name];
   return <span className="pixel-icon" aria-hidden="true" style={{'--glyph-x':x,'--glyph-y':y} as CSSProperties}/>;
 }
+/** Four pixel blocks that light up in turn; static when Motion is off. */
+export function PixelLoader({label}:{label:string}) {
+  return <span className="pixel-loader" role="status" aria-label={label}><i/><i/><i/><i/></span>;
+}
 export function ArcadePanel({children,busy}:{children:ReactNode;busy:boolean}) {
   return <div className="game-paper arcade-panel reveal" aria-busy={busy}>{children}</div>;
 }

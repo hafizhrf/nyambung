@@ -1,0 +1,74 @@
+{
+  "name": "skip",
+  "description": "Skip: band-passed noise swish falling 3 kHz -> 600 Hz with a falling eighth-duty square underneath.",
+  "layers": [
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.01,
+        "hold": 0.04,
+        "release": 0.12,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "bandpass",
+          "cutoff": [
+            [
+              0,
+              3000
+            ],
+            [
+              0.17,
+              600
+            ]
+          ],
+          "q": 2.0
+        }
+      ],
+      "gain_db": 0
+    },
+    {
+      "wave": "square",
+      "duty": 0.125,
+      "freq": [
+        [
+          0,
+          783.99
+        ],
+        [
+          0.15,
+          523.25
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.03,
+        "release": 0.12,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 5000
+        }
+      ],
+      "gain_db": -8
+    }
+  ],
+  "master": {
+    "lufs": -18,
+    "peak_db": -1,
+    "highpass": 150
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.12,
+      0.25
+    ]
+  }
+}

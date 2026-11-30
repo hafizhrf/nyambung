@@ -1,0 +1,69 @@
+{
+  "name": "tap",
+  "description": "Very short soft blip: quarter-duty square on C6 plus a tiny noise tick.",
+  "layers": [
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.0005,
+        "hold": 0.001,
+        "release": 0.008,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "highpass",
+          "cutoff": 3000
+        },
+        {
+          "type": "lowpass",
+          "cutoff": 9000
+        }
+      ],
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.008,
+        "release": 0.03,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 5000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -21,
+    "peak_db": -1,
+    "highpass": 300
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.015,
+      0.08
+    ],
+    "centroid": [
+      800,
+      5000
+    ]
+  }
+}

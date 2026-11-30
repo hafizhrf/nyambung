@@ -3,7 +3,7 @@ const Mabar=lazy(()=>import('./Mabar').then(module=>({default:module.Mabar})));
 const MabarMini=lazy(()=>import('./Mabar').then(module=>({default:module.MabarMini})));
 import type { RoomView } from '@nyambung/shared';
 import { useEffect, useLayoutEffect, useRef, useState, useId, type FormEvent, type ReactNode, type CSSProperties } from 'react';
-import { ArrowRightIcon, CalendarIcon, ShuffleIcon, PlayIcon, BarChartIcon, CheckIcon, ChevronLeftIcon, QuestionMarkCircledIcon, ClockIcon, Share2Icon, ReloadIcon, SpeakerLoudIcon, SpeakerOffIcon, Cross2Icon, SettingsIcon } from './PixelIcons';
+import { ArrowRightIcon, CalendarIcon, ShuffleIcon, PlayIcon, BarChartIcon, CheckIcon, ChevronLeftIcon, QuestionMarkCircledIcon, ClockIcon, Share2Icon, ReloadIcon, PersonIcon, SpeakerLoudIcon, SpeakerOffIcon, Cross2Icon, SettingsIcon } from './PixelIcons';
 import gsap from 'gsap';
 import { type GameMode, type RandomView, type DailyView, type RunView, type StageResult, type Stats } from '@nyambung/shared';
 import { api } from './api';
@@ -13,16 +13,26 @@ import { DiscordScores } from './DiscordScores';
 import { ActivityLoading } from './ActivityLoading';
 import { ActivityMini } from './ActivityMini';
 import { useActivityLayout } from './useActivityLayout';
-import { useGameAudio } from './sound';
+import { useGameAudio, SoundContext, type Cue } from './sound';
+import { playFx, preloadFx, fxEnabled, type FxName } from './fx';
 import { Comparison } from './Comparison';
 import { DailyArchive } from './DailyArchive';
 import { ShareResult } from './ShareResult';
 import { morphAnswerInput } from './answerTransition';
 import { TopAnswers } from './TopAnswers';
 import { enterPage, leaveRound } from './pageTransitions';
-import { ArcadePanel, ArcadeHud, PixelIcon, CrtControl } from './Arcade';
+import { ArcadePanel, ArcadeHud, PixelIcon, CrtControl, PixelLoader } from './Arcade';
 import { FitWord } from './FitWord';
 
+/** One tier drives both the cue and the pixel burst, so sound and picture always agree. */
+function scoreTier(result: StageResult): { cue: Cue; fx: FxName } {
+  if (result.score === 1000) return { cue:'perfect', fx:'perfect' };
+  if (result.score > 950 || result.score >= 700 || (result.rank !== undefined && result.rank >= 1 && result.rank <= 10)) return { cue:'score_high', fx:'score-high' };
+  if (result.score >= 300) return { cue:'score_mid', fx:'score-mid' };
+  return { cue:'score_low', fx:'score-low' };
+}
+// Each cable takes the colour of the clue keycap it leaves from.
+const CABLE_COLORS = ['#8ee07a', '#b49cff', '#f2c14e'];
 const num = (n: number) => n.toLocaleString('id-ID');
 const dateLabel = (date: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(`${date}T12:00:00+07:00`));
 function countdown(end: string, offset: number) {
@@ -101,18 +111,18 @@ function ConnectionBoard({ clues, answer, connections, similarities, result, mot
     <div className="connection-branches"><svg viewBox={`0 0 ${geometry.width} ${geometry.height}`} preserveAspectRatio="none" fill="none" shapeRendering="crispEdges" aria-hidden="true"><defs><linearGradient id={flowId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={geometry.height}><stop stopColor={perfect ? '#8ee07a' : '#8b9eff'}/><stop offset=".5" stopColor={perfect ? '#c8f4a5' : '#d4acff'}/><stop offset="1" stopColor={perfect ? '#8ee07a' : '#8b9eff'}/></linearGradient></defs>{geometry.paths.map((path, i) => {
       const clue=clues[i];
       const strength = Math.max(0,Math.min(1,connections?.[i] ?? 0));
-      const color = reward ? `url(#${flowId})` : '#8b9eff';
+      const color = reward ? `url(#${flowId})` : CABLE_COLORS[i % CABLE_COLORS.length];
       const steps=Math.max(1,Math.ceil(geometry.lengths[i]/8));
       const maskId=`${flowId}-branch-${i}`;
       return <g key={clue ?? i} data-connection={i}>
-        <path className="flow-base" d={path} pathLength={steps} stroke="#35304d" strokeWidth="3" strokeDasharray=".375 .625"/>
+        <path className="flow-base" d={path} pathLength={steps} stroke="#2e2850" strokeWidth="4" strokeDasharray=".375 .625"/>
         {strength > 0 && <>
           <defs><mask id={maskId} maskUnits="userSpaceOnUse" x="-4" y="-4" width={geometry.width+8} height={geometry.height+8}>
             <path className="flow-fill" d={path} pathLength="1" stroke="white" strokeWidth="5" strokeDasharray={`${strength} 1`} data-strength={strength}/>
           </mask></defs>
-          <path className="flow-progress lit-link" d={path} pathLength={steps} stroke={color} strokeWidth="3" strokeDasharray=".375 .625" data-strength={strength} mask={`url(#${maskId})`}/>
+          <path className="flow-progress lit-link" d={path} pathLength={steps} stroke={color} strokeWidth="4" strokeDasharray=".375 .625" data-strength={strength} mask={`url(#${maskId})`}/>
         </>}
-        {connections === undefined && <path className="flow-pulse" d={path} pathLength={steps} stroke={color} strokeWidth="3" strokeDasharray={`.375 ${steps-.375}`} style={{animationDelay:`${i * -.7}s`,animationTimingFunction:`steps(${steps}, end)`,'--flow-steps':steps} as CSSProperties}/>}
+        {connections === undefined && <path className="flow-pulse" d={path} pathLength={steps} stroke={color} strokeWidth="4" strokeDasharray={`.375 ${steps-.375}`} style={{animationDelay:`${i * -.7}s`,animationTimingFunction:`steps(${steps}, end)`,'--flow-steps':steps} as CSSProperties}/>}
       </g>;
     })}</svg></div>
     <div className={`answer-node ${answer !== undefined ? 'answered' : ''}`}>{reward && <><span className="reward-ring" aria-hidden="true"/><svg className="reward-rays" viewBox="0 0 280 150" aria-hidden="true"><g stroke={perfect ? '#8ee07a' : '#8b9eff'} strokeWidth="2" strokeLinecap="round"><path d="M20 55l-12-6m19 36-14 3m242-33 12-6m-19 36 14 3M75 10l-5-8m135 8 5-8M75 140l-5 8m135-8 5 8"/></g></svg></>}<FitWord>{answer === null ? 'dilewati' : answer || '?'}</FitWord></div><span className="reward-label" aria-hidden={!reward}>{reward ? <>{rewardLabel}</> : '\u00a0'}</span>
@@ -129,7 +139,8 @@ function AnimatedScore({ value }: { value: number }) {
   return <span ref={ref}>{num(value)}</span>;
 }
 export default function App() {
-  const [mabarEnabled,setMabarEnabled]=useState(false);
+  // null while /mabar/config is loading: the Mabar card shows a loader instead of popping in later.
+  const [mabarEnabled,setMabarEnabled]=useState<boolean|null>(null);
   const [mabarActive,setMabarActive]=useState(false);
   const [mabarRoom,setMabarRoom]=useState<RoomView|null>(null);
   const sound = useGameAudio();
@@ -164,6 +175,13 @@ export default function App() {
   const [motion, setMotion] = useState(() => { try { return localStorage.getItem('nyambung-motion') !== 'off'; } catch { return true; } });
   const offset = useRef(0);
   const main = useRef<HTMLElement>(null);
+  const fxAt = (name: FxName, selector: string) => { setTimeout(() => playFx(name, main.current?.querySelector(selector)), 30); };
+  // Dialogs open and close with their own blips.
+  const modalWasOpen = useRef(false);
+  useEffect(() => {
+    if (!!modal !== modalWasOpen.current) sound.play(modal ? 'open' : 'close');
+    modalWasOpen.current = !!modal;
+  }, [modal]);
   const input = useRef<HTMLInputElement>(null);
   const revealAnswer = useRef(false);
   const navigating = useRef(false);
@@ -180,7 +198,7 @@ export default function App() {
         const current = await api<RunView>('/runs', {});
         openedDiscord.current = true; setRun(current); setMode('daily'); setActive(Math.max(0, current.results.length - 1)); setPage(current.completed ? 'results' : 'game');
       } setActivityStep('ready'); }
-    catch (e) { setLoadError(platform.kind === 'discord' ? (e as Error).message : 'Belum bisa terhubung. Periksa koneksimu, lalu coba lagi.'); if(platform.kind==='discord'&&!openedDiscord.current)setActivityStep('error'); }
+    catch (e) { setMabarEnabled(previous => previous ?? false); setLoadError(platform.kind === 'discord' ? (e as Error).message : 'Belum bisa terhubung. Periksa koneksimu, lalu coba lagi.'); if(platform.kind==='discord'&&!openedDiscord.current)setActivityStep('error'); }
   }
   useEffect(() => { void load(); }, []);
   useEffect(() => { if (platformReady) void platform.updatePresence?.(run); }, [platformReady, run?.id, run?.results.length, run?.completed]);
@@ -282,6 +300,22 @@ export default function App() {
     }, main);
     return () => ctx.revert();
   }, [run?.id, run?.results.length, active, page, motion]);
+  // Arriving on the results screen: fanfare and fireworks over the total.
+  useEffect(() => {
+    if (page !== 'results' || mabarActive) return;
+    sound.play('results');
+    const timer = setTimeout(() => playFx('results-fireworks', main.current?.querySelector('.grand-score')), 120);
+    return () => clearTimeout(timer);
+  }, [page, run?.id, mabarActive]);
+  // The home marquee twinkles while it is on screen; restart after the tab or Motion comes back.
+  useEffect(() => {
+    if (page !== 'home' || mabarActive || !motion) return;
+    let handle: { stop(): void } | undefined;
+    const start = () => { handle?.stop(); if (fxEnabled()) handle = playFx('logo-sparkle', main.current?.querySelector('.start-logo'), { dy: -4 }); };
+    const timer = setTimeout(start, 200);
+    document.addEventListener('visibilitychange', start);
+    return () => { clearTimeout(timer); handle?.stop(); document.removeEventListener('visibilitychange', start); };
+  }, [page, mabarActive, motion, daily?.date]);
   function changeWord(value: string) { setWord(value); setError(''); try { localStorage.setItem(draftKey, value); } catch { /* optional */ } }
   function rememberRun(current: RunView) {
     setRun(current);
@@ -304,7 +338,8 @@ export default function App() {
   }
   async function submit(skip = false) {
     if (!run || busy) return;
-    sound.play(skip ? 'next' : 'submit');
+    sound.play(skip ? 'skip' : 'submit');
+    if (!skip) { playFx('submit-impact', main.current?.querySelector('.submit-answer')); preloadFx('score-low','score-mid','score-high','perfect','results-fireworks'); }
     setBusy(true); setError(''); setModal(null);
     try {
       const updated = await api<RunView>(`/runs/${run.id}/answers`, { stage: active, word, skip });
@@ -315,9 +350,10 @@ export default function App() {
         revealAnswer.current = true;
       }
       rememberRun(updated);
-      if (!skip && answer) sound.play(answer.score > 950 || (answer.rank !== undefined && answer.rank >= 1 && answer.rank <= 10) ? 'reward' : 'result');
+      if (!skip && answer) { const tier = scoreTier(answer); sound.play(tier.cue); fxAt(tier.fx, '.answer-node'); }
+      else if (skip) fxAt('skip-smoke', '.answer-node');
       try { localStorage.removeItem(draftKey); } catch { /* optional */ }
-    } catch (e) { sound.play('error'); setError((e as Error).name === 'TimeoutError' ? 'Koneksi terlalu lama. Coba kirim lagi; jawaban yang tersimpan tidak akan dihitung dua kali.' : (e as Error).message); }
+    } catch (e) { sound.play('invalid'); playFx('invalid-glitch', main.current?.querySelector('.input-wrap')); setError((e as Error).name === 'TimeoutError' ? 'Koneksi terlalu lama. Coba kirim lagi; jawaban yang tersimpan tidak akan dihitung dua kali.' : (e as Error).message); }
     finally { setBusy(false); }
   }
   async function next() {
@@ -344,20 +380,37 @@ export default function App() {
   const openingActivity=platform.kind==='discord'&&activityStep!=='ready';
   return <><div className="site-shell" style={compactActivity?{display:'none'}:undefined} inert={compactActivity||undefined} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock} onClickCapture={event => {
     const button = (event.target as HTMLElement).closest('button');
-    if (button && !button.disabled && !(button.form && button.type === 'submit') && !button.hasAttribute('data-custom-sound')) sound.play('tap');
+    if (button && !button.disabled && !(button.form && button.type === 'submit') && !button.hasAttribute('data-custom-sound')) sound.play(button.matches('.setting-row') ? 'toggle' : 'tap');
   }}>
-    <header className="site-header"><button className="brand" onClick={()=>{setMabarActive(false);goHome();}} aria-label="Nyambung, beranda"><span className="brand-icon"><PixelIcon name="link"/></span>nyambung<span className="brand-period">.</span></button>{mabarEnabled&&!openingActivity&&<nav className="play-tabs" aria-label="Pilihan permainan"><button aria-label="Solo" aria-pressed={!mabarActive} onClick={()=>setMabarActive(false)}><span aria-hidden="true">01</span>Solo</button><button aria-label="Mabar" aria-pressed={mabarActive} onClick={()=>setMabarActive(true)}><span aria-hidden="true">02</span>Mabar</button></nav>}<nav aria-label="Menu utama">{platform.kind === 'discord' && !openingActivity && !mabarActive && <DiscordRoom ready={platformReady} revision={run?.results.length ?? 0} runId={run?.id}/>}<button className="icon-button" onClick={() => setModal('help')} aria-label="Cara bermain"><QuestionMarkCircledIcon width={21} height={21} aria-hidden="true"/></button>{!openingActivity && <button className="icon-button" onClick={() => void showStats()} aria-label="Statistik"><BarChartIcon width={21} height={21} aria-hidden="true"/></button>}<button className="icon-button" onClick={()=>setModal('settings')} aria-label="Pengaturan"><SettingsIcon/></button></nav></header>
+    <header className="site-header"><button className="brand" onClick={()=>{setMabarActive(false);goHome();}} aria-label="Nyambung, beranda"><span className="brand-icon"><PixelIcon name="link"/></span><span className="brand-word">n<span className="marquee-flicker">y</span>amb<span className="marquee-flicker">u</span>ng<span className="brand-period">.</span></span></button>{mabarEnabled&&!openingActivity&&<nav className="play-tabs" aria-label="Pilihan permainan"><button aria-label="Solo" aria-pressed={!mabarActive} onClick={()=>setMabarActive(false)}><span aria-hidden="true">01</span>Solo</button><button aria-label="Mabar" aria-pressed={mabarActive} onClick={()=>setMabarActive(true)}><span aria-hidden="true">02</span>Mabar</button></nav>}<nav aria-label="Menu utama">{platform.kind === 'discord' && !openingActivity && !mabarActive && <DiscordRoom ready={platformReady} revision={run?.results.length ?? 0} runId={run?.id}/>}<button className="icon-button" onClick={() => setModal('help')} aria-label="Cara bermain"><QuestionMarkCircledIcon width={21} height={21} aria-hidden="true"/></button>{!openingActivity && <button className="icon-button" onClick={() => void showStats()} aria-label="Statistik"><BarChartIcon width={21} height={21} aria-hidden="true"/></button>}<button className="icon-button" onClick={()=>setModal('settings')} aria-label="Pengaturan"><SettingsIcon/></button></nav></header>
     <main data-mabar={mabarActive?'on':undefined} ref={main} id="main-content" tabIndex={-1}>
-      {mabarEnabled&&platformReady&&<Suspense fallback={mabarActive?<p role="status" className="mabar-loading">Memuat mabar…</p>:null}><Mabar active={mabarActive} compact={compactActivity} motion={motion} onRoom={setMabarRoom}/></Suspense>}
+      {mabarEnabled&&platformReady&&<Suspense fallback={mabarActive?<p role="status" className="mabar-loading">Memuat mabar…</p>:null}><SoundContext.Provider value={sound.play}><Mabar active={mabarActive} compact={compactActivity} motion={motion} onRoom={setMabarRoom}/></SoundContext.Provider></Suspense>}
       {openingActivity && <ActivityLoading step={activityStep === 'game' ? 'game' : activityStep === 'error' ? 'error' : 'auth'} error={loadError} retry={() => void load()}/>}
       {!mabarActive && !openingActivity && page === 'home' && <section className="daily-lobby reveal" aria-labelledby="daily-title">
-        <div className="lobby-date-row"><div className="lobby-date">{daily ? dateLabel(daily.date) : 'Memuat…'}</div><button className="archive-trigger" onClick={() => { setError(''); setModal('archive'); }}><CalendarIcon width={14} height={14} aria-hidden="true"/>Arsip Daily</button></div>
-        <div className="title-emblem" aria-hidden="true"><PixelIcon name="link"/></div>
-        <p className="start-logo" aria-hidden="true"><span>N</span><span className="marquee-flicker">Y</span><span>A</span><span>M</span><br/><span>B</span><span className="marquee-flicker">U</span><span>N</span><span>G</span><span className="logo-sign marquee-flicker">!</span></p>
-        <h1 id="daily-title">{`Daily #${daily?.number ? String(daily.number).padStart(3,'0') : '-'}`}</h1>
-        <p className="lobby-instruction">Pilih permainan</p>
-        <button className="primary-button lobby-play" aria-label={startingMode === 'daily' ? "Memuat Daily" : homeRun?.completed ? "Lihat hasilmu" : homeRun ? "Lanjutkan bermain" : "Main"} aria-busy={startingMode === 'daily'} disabled={!available || busy} onClick={() => void begin('daily')}>{homeRun?.completed ? 'Lihat hasilmu' : homeRun ? 'Lanjutkan bermain' : 'Main'}{startingMode === 'daily' ? <ReloadIcon className="spin" width={20} height={20} aria-hidden="true"/> : <ArrowRightIcon width={20} height={20} aria-hidden="true"/>}</button>
-        <button className="primary-button lobby-random" aria-label={startingMode === 'random' ? "Memuat Random Play" : randomStatus?.run ? "Lanjutkan Random Play" : "Random Play"} aria-busy={startingMode === 'random'} disabled={!randomStatus?.available || busy} onClick={() => void begin('random')}>{randomStatus?.run ? 'Lanjutkan Random Play' : 'Random Play'}{startingMode === 'random' ? <ReloadIcon className="spin" width={18} height={18} aria-hidden="true"/> : <ShuffleIcon width={18} height={18} aria-hidden="true"/>}</button>
+        <div className="lobby-marquee">
+          <p className="start-logo" aria-hidden="true"><span>N</span><span className="marquee-flicker">Y</span><span>A</span><span>M</span><span>B</span><span className="marquee-flicker">U</span><span>N</span><span>G</span><span className="logo-sign marquee-flicker">!</span></p>
+        </div>
+        <div className="lobby-cards">
+          <div className="lobby-card lobby-card-daily">
+            <div className="lobby-card-head"><h1 id="daily-title" className="lobby-card-title">{daily ? `Daily #${String(daily.number).padStart(3,'0')}` : <>Daily <PixelLoader label="Memuat Daily"/></>}</h1><span className="lobby-date">{daily ? dateLabel(daily.date) : <span className="pixel-skeleton" aria-hidden="true"/>}</span></div>
+            {homeRun?.completed && <p className="lobby-card-text">{time === '00:00:00' ? 'Daily baru sudah ada.' : <>Berikutnya <strong>{time}</strong></>}</p>}
+            <div className="lobby-progress" aria-hidden="true" data-loading={!daily || undefined}>{Array.from({ length: 5 }, (_, i) => <span key={i} data-state={homeRun?.results[i] ? (homeRun.results[i].skipped ? 'skipped' : 'done') : homeRun && i === homeRun.results.length ? 'current' : 'empty'}>{i + 1}</span>)}</div>
+            <div className="lobby-card-actions">
+              <button className="primary-button lobby-play" aria-label={startingMode === 'daily' ? "Memuat Daily" : homeRun?.completed ? "Lihat hasilmu" : homeRun ? "Lanjutkan bermain" : "Main"} aria-busy={startingMode === 'daily'} disabled={!available || busy} onClick={() => void begin('daily')}>{homeRun?.completed ? 'Lihat hasilmu' : homeRun ? 'Lanjutkan bermain' : 'Main'}{startingMode === 'daily' ? <ReloadIcon className="spin" width={20} height={20} aria-hidden="true"/> : <ArrowRightIcon width={20} height={20} aria-hidden="true"/>}</button>
+              <button className="archive-trigger" onClick={() => { setError(''); setModal('archive'); }}><CalendarIcon width={16} height={16} aria-hidden="true"/>Arsip Daily</button>
+            </div>
+          </div>
+          <div className="lobby-card lobby-card-random">
+            <h2 className="lobby-card-title">Acak</h2>
+            <p className="lobby-card-text">Tanpa streak.</p>
+            <button className="secondary-button lobby-random" aria-label={startingMode === 'random' ? "Memuat Random Play" : randomStatus?.run ? "Lanjutkan Random Play" : "Random Play"} aria-busy={startingMode === 'random'} disabled={!randomStatus?.available || busy} onClick={() => void begin('random')}>{randomStatus ? (randomStatus.run ? 'Lanjutkan' : 'Main acak') : <PixelLoader label="Memuat mode acak"/>}{startingMode === 'random' ? <ReloadIcon className="spin" width={18} height={18} aria-hidden="true"/> : <ShuffleIcon width={18} height={18} aria-hidden="true"/>}</button>
+          </div>
+          {mabarEnabled !== false && <div className="lobby-card lobby-card-mabar">
+            <h2 className="lobby-card-title">Mabar</h2>
+            <p className="lobby-card-text">Main bareng teman.</p>
+            <button className="secondary-button lobby-mabar" disabled={!mabarEnabled} onClick={() => setMabarActive(true)}>{mabarEnabled ? 'Buka room' : <PixelLoader label="Memuat Mabar"/>}<PersonIcon width={18} height={18} aria-hidden="true"/></button>
+          </div>}
+        </div>
         {!available && daily && <p className="card-message">Puzzle hari ini belum tersedia.</p>}
         {daily?.demo && <p className="lobby-demo">Demo · skor contoh</p>}
         {(error || loadError) && <p className="error-message" role="alert">{error || loadError} {loadError && <button onClick={() => void load()}>Coba lagi</button>}</p>}

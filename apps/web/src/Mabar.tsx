@@ -656,13 +656,13 @@ export function Mabar({
   // Sound and pixel feedback come from comparing room snapshots, so reconnects and repeated socket
   // messages never replay a cue: only a real change in phase, turn, lives or roster does.
   const playCue = useSound();
-  const heard = useRef<{ match?: string; phase?: string; turn?: string; time?: number; lives?: Record<string, number>; out?: number; answered?: number; submitted?: boolean; messages?: number; members?: number } | null>(null);
+  const heard = useRef<{ match?: string; phase?: string; turn?: string; prompt?: string; time?: number; lives?: Record<string, number>; out?: number; answered?: number; submitted?: boolean; messages?: number; members?: number } | null>(null);
   useEffect(() => {
     if (!room || !active) { heard.current = null; return; }
     const before = heard.current;
     const sameMatch = !!before && before.match === m?.id;
     const at = (selector: string) => scene.current?.querySelector(selector);
-    heard.current = { match: m?.id, phase: m?.phase, turn: m?.turn, time, lives: m?.lives, out: m?.eliminated?.length ?? 0, answered: m?.answered?.length ?? 0, submitted: m?.submitted, messages: room.messages.length, members: room.members.length };
+    heard.current = { match: m?.id, phase: m?.phase, turn: m?.turn, prompt: m?.prompt, time, lives: m?.lives, out: m?.eliminated?.length ?? 0, answered: m?.answered?.length ?? 0, submitted: m?.submitted, messages: room.messages.length, members: room.members.length };
     if (!before) return;
     if (room.members.length > (before.members ?? 0) && lobby) playCue('join');
     const last = room.messages.at(-1);
@@ -674,6 +674,11 @@ export function Mabar({
     const myClock = m.mode !== 'word' || m.turn === room.self;
     if (m.phase === 'playing' && myClock && !m.submitted && time > 0 && time <= 5 && sameMatch && before.time !== time) playCue('timer_warn');
     if (sameMatch && m.submitted && !before.submitted) playCue('submit');
+    // Sambung Kata: an accepted word becomes the new prompt and passes the turn.
+    if (sameMatch && m.mode === 'word' && m.phase === 'playing' && before.phase === 'playing' && m.prompt !== before.prompt) {
+      if (before.turn === room.self) { playCue('score_mid'); playFx('answered-sparkle', at('.word-next b') ?? at('.reveal-answer')); }
+      else playCue('answered');
+    }
     if (sameMatch && m.mode === 'quick' && (m.answered?.length ?? 0) > (before.answered ?? 0) && m.answered?.at(-1) !== room.self) playCue('answered');
     if (sameMatch && (m.eliminated?.length ?? 0) > (before.out ?? 0)) { playCue('eliminated'); setTimeout(() => playFx('eliminated-poof', at('.reveal-answer')), 40); }
     else if (sameMatch && m.lives && before.lives && Object.entries(m.lives).some(([id, left]) => left < (before.lives![id] ?? left))) { playCue('life_lost'); setTimeout(() => playFx('heart-break', at('.reveal-answer')), 40); }
@@ -738,6 +743,8 @@ export function Mabar({
     const ctx = enterMabar(root);
     return () => { ctx.revert(); root.dataset.sceneState = 'idle'; };
   }, [active, compact, motion, tab, editingProfile, editing, room?.id, room?.mode, m?.phase, m?.stage, profile === undefined, Boolean(profile)]);
+  // During a match the roster shows who is playing; "Siap" only means something in the lobby.
+  const inMatch = !!m && m.phase !== "results";
   const memberName = (id?: string) =>
     room?.members.find((p) => p.id === id)?.name ?? "Pemain";
   return (
@@ -1643,6 +1650,8 @@ export function Mabar({
                             className={
                               p.spectator
                                 ? "tag-muted"
+                                : inMatch && !m?.eliminated?.includes(p.id)
+                                  ? "tag-playing"
                                 : p.ready
                                   ? "tag-ready"
                                   : p.online
@@ -1652,6 +1661,8 @@ export function Mabar({
                           >
                             {p.spectator
                               ? "Menonton"
+                              : inMatch && !m?.eliminated?.includes(p.id)
+                                ? (p.online ? "Main" : "Terputus")
                               : p.ready
                                 ? "Siap"
                                 : p.online

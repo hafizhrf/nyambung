@@ -72,7 +72,7 @@ beforeEach(() => {
       .prepare("INSERT INTO players VALUES(?,?)")
       .run(p.id, "2026-10-26");
   publishRandomPool(store, compileRandomPool(store, true), true);
-  service = createMabar(store, () => now, limit=>limit-1);
+  service = createMabar(store, () => now, limit=>limit-1, ()=>'rumah');
 });
 /** The published Tebak Cepat stage behind the current round (demo bank). */
 function quickStage(room: string) {
@@ -218,7 +218,7 @@ describe("mabar rooms", () => {
   it("cancels active matches on restart and preserves completed match history", () => {
     const room = setup();
     start(room);
-    service = createMabar(store, () => now);
+    service = createMabar(store, () => now, undefined, ()=>'rumah');
     const view = service.view(room, players[0]);
     expect(view.match).toBeNull();
     expect(view.notice).toContain("dibatalkan");
@@ -306,7 +306,7 @@ describe("server authoritative matches", () => {
     store.sqlite
       .prepare("UPDATE mabar_rooms SET state=? WHERE id=?")
       .run(JSON.stringify(state), legacy);
-    service = createMabar(store, () => now);
+    service = createMabar(store, () => now, undefined, ()=>'rumah');
     expect(service.view(legacy, players[2]).settings.mode).toBe("quick");
   });
   it("Sambung Kata validates letters, turns and repeated words", () => {
@@ -540,7 +540,7 @@ it('chooses a single feasible server prefix of 1, 2, 3 or 4 letters and keeps it
     const options=wordChainSuffixes(previous).filter(prefix=>prefix.length<previous.length&&familiar.filter(word=>word.startsWith(prefix)&&!used.has(word)).length>=3).flatMap(prefix=>Array<string>([0,3,3,3,1][prefix.length]).fill(prefix));
     expect(options.length).toBe(limit);
     const selected=options.findIndex(prefix=>prefix.length===length);expect(selected).toBeGreaterThanOrEqual(0);return selected;
-  });
+  },()=>'rumah');
   const room=setup('word');start(room);
   const steps:[string,number][]=[['hujan',3],['jantung',4],['tungku',2],['kuda',2],['daun',2],['ungu',1],['udang',1],['gagak',1],['kangen',1],['nanti',2],['tikus',1]];
   const lengths=new Set<number>();
@@ -561,7 +561,7 @@ it('chooses a single feasible server prefix of 1, 2, 3 or 4 letters and keeps it
   expect([...lengths].sort()).toEqual([1,2,3,4]);
 });
 it('rejects a player-selected shorter suffix and never rerolls on view or replay',()=>{
-  service=createMabar(store,()=>now,()=>0);
+  service=createMabar(store,()=>now,()=>0,()=>'rumah');
   const room=setup('word');const before=start(room);const who=players.find(p=>p.id===before.match!.turn)!;
   expect(before.match!.requiredPrefix!.length).toBeGreaterThan(1);
   for(let n=0;n<5;n++)expect(service.view(room,who).match!.requiredPrefix).toBe(before.match!.requiredPrefix);
@@ -569,4 +569,14 @@ it('rejects a player-selected shorter suffix and never rerolls on view or replay
   const rejected=service.view(room,who);expect(rejected.match!.phase).toBe('reveal');expect(rejected.match!.lives![who.id]).toBe(1);
   expect(rejected.match!.reveal!.lostLife!.reason).toContain(before.match!.requiredPrefix!.toUpperCase());
   cmd(room,who,'answer','hujan',id);expect(service.view(room,who).match).toEqual(rejected.match);
+});
+
+it('opens Sambung Kata on a random everyday start word, not always rumah',()=>{
+  let pool:readonly string[]=[];
+  service=createMabar(store,()=>now,undefined,words=>{pool=words;return words.at(-1)!;});
+  const room=setup('word');start(room);
+  expect(pool.length).toBeGreaterThan(20);
+  expect(new Set(pool).size).toBe(pool.length);
+  expect(service.view(room,players[0]).match!.prompt).toBe(pool.at(-1));
+  expect(service.view(room,players[0]).match!.prompt).not.toBe('rumah');
 });

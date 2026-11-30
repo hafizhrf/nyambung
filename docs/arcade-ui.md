@@ -5,8 +5,8 @@ Satu tema kabinet arcade untuk website, Discord Activity, dan floating/PiP. Lata
 ungu untuk dua sisi petunjuk.
 
 **Tipografi.** Press Start 2P hanya untuk logo, judul, dan angka skor. Teks yang dibaca, termasuk
-kata di papan, memakai Pixelify Sans (OFL, `@fontsource-variable/pixelify-sans`) dengan
-`font-size-adjust: ex-height .63` agar ukuran optiknya setara dengan layout lama.
+kata di papan, memakai VT323 (OFL, `@fontsource/vt323`), huruf terminal yang tegas, dengan
+`font-size-adjust: ex-height .7` agar ukuran optiknya setara dengan layout lama.
 
 **Papan sebagai switchboard.** Petunjuk adalah keycap dengan soket di sisi bawah; kabel berwarna
 sama dengan petunjuknya menyambung ke soket jawaban di atas papan perfboard bertitik. Ini satu-satunya

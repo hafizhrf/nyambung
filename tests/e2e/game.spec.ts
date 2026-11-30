@@ -356,7 +356,8 @@ test('guess updates stay in place and sound can be muted persistently', async ({
   expect(stability).toMatchObject({ sameBoard: true, faded: false, navigations: 0 });
   expect(stability.shift).toBeLessThan(1);
   await expect(page.locator('.next-button')).toBeFocused();
-  await expect.poll(() => page.evaluate(() => (window as any).__audioStarts.some((sound: any) => sound.rate > 1))).toBe(true);
+  // A perfect answer plays the long 'perfect' jingle (about 0.7 s), not the short tap or submit blips.
+  await expect.poll(() => page.evaluate(() => (window as any).__audioStarts.some((sound: any) => sound.duration > .6))).toBe(true);
   await page.getByRole('button', { name:'Pengaturan' }).click();
   const soundButton = page.getByRole('button', { name: 'Suara', exact: true });
   await soundButton.click();

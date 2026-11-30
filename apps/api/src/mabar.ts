@@ -21,7 +21,7 @@ import {
   type MatchView,
 } from "@nyambung/shared";
 import lexicon from "../../../content/lexicon.json";
-import {wordChainFamiliarWords} from '../../../content/word-chain.js';
+import {wordChainFamiliarWords,wordChainCommonWords} from '../../../content/word-chain.js';
 import type { Store } from "./db.js";
 import { createRoundSource, RoundError, type RoundRef } from "./mabar-rounds.js";
 export class MabarError extends Error {
@@ -119,7 +119,7 @@ const nameSchema = z
   .min(2)
   .max(24)
   .refine((s) => !/[\x00-\x1f\x7f]/.test(s));
-export function createMabar(store: Store, clock: () => number = Date.now, pickPrefix:(limit:number)=>number = randomInt) {
+export function createMabar(store: Store, clock: () => number = Date.now, pickPrefix:(limit:number)=>number = randomInt, pickStart:(words:readonly string[])=>string = words=>words[randomInt(words.length)]) {
   const sql = store.sqlite,
     dictionary = new Set(lexicon.filter((w) => /^[a-z]{2,32}$/.test(w))),
     tickets = new Map<
@@ -134,6 +134,8 @@ export function createMabar(store: Store, clock: () => number = Date.now, pickPr
   for(const word of familiarWords)for(let length=1;length<=Math.min(4,word.length);length++) {
     const prefix=word.slice(0,length);prefixCounts.set(prefix,(prefixCounts.get(prefix)??0)+1);
   }
+  // Sambung Kata opens on a random everyday word whose ending still leaves several familiar continuations.
+  const startWords=wordChainCommonWords.filter(word=>familiar.has(word)&&word.length>=4&&word.length<=7&&wordChainSuffixes(word).some(prefix=>prefix.length<word.length&&(prefixCounts.get(prefix)??0)>=4));
   function assignWordPrefix(m:Match) {
     const used=new Set(m.used),usedCounts=new Map<string,number>();
     for(const word of used)if(familiar.has(word))for(let length=1;length<=Math.min(4,word.length);length++) {
@@ -486,6 +488,7 @@ export function createMabar(store: Store, clock: () => number = Date.now, pickPr
       stages = mode === "quick" ? scored(() => rounds.pick(r.settings.rounds)) : [];
     for (const p of r.members) p.score = 0;
     const order = shuffled(players.map((p) => p.id));
+    const startWord = mode === "word" ? pickStart(startWords) : "rumah";
     r.match = {
       id: randomUUID(),
       mode,
@@ -506,8 +509,8 @@ export function createMabar(store: Store, clock: () => number = Date.now, pickPr
       locked: [],
       votes: {},
       galleryIndex: 0,
-      lastWord: "rumah",
-      used: ["rumah"],
+      lastWord: startWord,
+      used: [startWord],
       lastAttempts: {},
       ...(mode === "word" ? { turn: order[0], round: 1, eliminated: [], lives: Object.fromEntries(order.map(id => [id, 2])) } : {}),
     };

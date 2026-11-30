@@ -23,9 +23,9 @@ test('arcade theme ignores old light preferences and CRT persists across game an
   await expect(page.locator('main')).toHaveCSS('filter','none');
   await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.fonts.check('24px "Arcade Pixel"'))).toBe(true);
-  // Reading text uses Pixelify Sans; Press Start 2P stays on display type only.
-  expect(await page.evaluate(()=>document.fonts.check('16px "Pixelify Sans Variable"'))).toBe(true);
-  expect(await page.locator('.lobby-card-text').first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Pixelify Sans');
+  // Reading text uses VT323; Press Start 2P stays on display type only.
+  expect(await page.evaluate(()=>document.fonts.check('16px "VT323"'))).toBe(true);
+  expect(await page.locator('.lobby-card-text').first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain('VT323');
   expect(await page.locator('.lobby-card-title').first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Arcade Pixel');
   expect(await page.locator('body *').evaluateAll(nodes=>nodes.filter(el=>el.textContent?.trim()&&el.getClientRects().length).every(el=>getComputedStyle(el).fontStyle==='normal'))).toBe(true);
   await expect(page.locator('.site-footer,.lobby-example,.lobby-rules')).toHaveCount(0);

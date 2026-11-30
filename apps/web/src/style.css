@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/pixelify-sans';
+@import '@fontsource/vt323';
 /* Cascade order matters: each file builds on the previous one. */
 @import './styles/base.css';
 @import './styles/game.css';
@@ -9,4 +9,4 @@
 @import './styles/screens.css';
 @import './styles/home.css';
 @import './styles/mabar.css';
-@theme { --font-sans:'Pixelify Sans Variable','Arcade Pixel',monospace; --font-serif:'Arcade Pixel',monospace; --font-mono:'Arcade Pixel',monospace; --color-cobalt:#8b9eff; --color-ink:#f0e9cb; }
+@theme { --font-sans:'VT323','Arcade Pixel',monospace; --font-serif:'Arcade Pixel',monospace; --font-mono:'Arcade Pixel',monospace; --color-cobalt:#8b9eff; --color-ink:#f0e9cb; }

@@ -14,7 +14,7 @@ main[data-mabar='on'] { display:block; overflow:auto; padding-block:24px; scroll
 :is(.play-tabs,.mabar-tabs) button[aria-pressed='true']::before,:is(.play-tabs,.mabar-tabs) button[aria-pressed='true']::after { opacity:1; }
 :is(.play-tabs,.mabar-tabs) button:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
 @media(max-width:640px) {
- .site-shell:has(.play-tabs) { grid-template-rows:74px minmax(0,1fr); }
+ .site-shell:has(.play-tabs) { grid-template-rows:80px minmax(0,1fr); }
  .site-header:has(.play-tabs) { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:36px 38px; gap:0 8px; }
  .site-header:has(.play-tabs)>nav[aria-label='Menu utama'] { grid-column:2; grid-row:1; }
  .site-header .play-tabs { grid-column:1/-1; grid-row:2; justify-content:center; gap:16px; border-top:1px dotted var(--line); }
@@ -226,6 +226,7 @@ main[data-mabar='on'] { display:block; overflow:auto; padding-block:24px; scroll
 .player-name small b { padding:2px 4px; border:1px solid currentColor; font-weight:400; }
 .tag-host { color:var(--gold); }
 .tag-ready { color:var(--green); }
+.tag-playing { color:var(--gold); }
 .tag-online { color:var(--blue); }
 .tag-muted { color:var(--muted); }
 .tag-out { color:var(--red); }

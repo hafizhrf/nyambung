@@ -1,15 +1,15 @@
 @font-face { font-family:'Arcade Pixel'; src:url('/assets/arcade/press-start-2p.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
 /*
   Nyambung cabinet tokens.
-  Two faces: Press Start 2P (display) for the logo, headings and numbers; Pixelify Sans (UI) for
-  everything people read, including the words on the board. Pixelify has a small x-height, so
+  Two faces: Press Start 2P (display) for the logo, headings and numbers; VT323 (UI) for
+  everything people read, including the words on the board. VT323 has a small x-height, so
   font-size-adjust lifts it to the optical size the old all-display layout was tuned for.
 */
 :root {
   color-scheme:dark;
   --font-display:'Arcade Pixel',monospace;
-  --font-ui:'Pixelify Sans Variable','Arcade Pixel',system-ui,sans-serif;
-  --ui-adjust:ex-height .63;
+  --font-ui:'VT323','Arcade Pixel',monospace;
+  --ui-adjust:ex-height .7;
   /* Surfaces: a deep indigo cabinet, never flat black. */
   --canvas:#0e0c1a; --paper:#17142a; --raised:#221d3b; --field:#0b0a15;
   --line:#352e57; --line-strong:#4d4378;

@@ -1,9 +1,30 @@
 # Tampilan arcade Nyambung
 
-Satu tema gelap untuk website, Discord Activity, dan floating/PiP: font pixel tegak Press Start 2P,
-bingkai pixel emas, petunjuk hijau/ungu, serta skor bergaya mesin arcade.
-Tombol **Efek CRT** tersedia di **Pengaturan**, bersama Motion dan Suara. Tombol ini mengatur vignette, phosphor RGB, scanline statis, bloom berwarna, serta gelombang horizontal pelan.
-Judul beranda dan rekap memotong garis bingkai seperti menu konsol lama.
+Satu tema kabinet arcade untuk website, Discord Activity, dan floating/PiP. Latar indigo gelap
+(bukan hitam datar), panel timbul dengan bevel dan bayangan keras, emas untuk aksi utama, hijau dan
+ungu untuk dua sisi petunjuk.
+
+**Tipografi.** Press Start 2P hanya untuk logo, judul, dan angka skor. Teks yang dibaca, termasuk
+kata di papan, memakai Pixelify Sans (OFL, `@fontsource-variable/pixelify-sans`) dengan
+`font-size-adjust: ex-height .63` agar ukuran optiknya setara dengan layout lama.
+
+**Papan sebagai switchboard.** Petunjuk adalah keycap dengan soket di sisi bawah; kabel berwarna
+sama dengan petunjuknya menyambung ke soket jawaban di atas papan perfboard bertitik. Ini satu-satunya
+elemen yang "ramai"; header, beranda, dan rekap sengaja tenang.
+
+**Beranda** adalah layar pilih permainan: marquee NYAMBUNG!, kartu Daily (tanggal, lima lampu
+progres hari ini, hitung mundur setelah selesai, arsip), kartu Acak, dan kartu Mabar.
+
+**Efek dan suara.** Efek pixel (pixelfx, prarender ke sprite sheet di `apps/web/public/fx/`) diputar
+di satu kanvas overlay `fx.ts`: percikan logo, dampak kirim, ledakan sesuai tingkat skor, asap lewati,
+glitch kata ditolak, kembang api rekap, serta countdown, nyawa hilang, gugur, dan pemenang di Mabar.
+Kanvas hanya dibuat saat efek pertama diputar dan tidak dibuat sama sekali saat Motion off, reduced
+motion, atau tab tersembunyi. Suara: 23 cue chiptune dari `sfx/patches` (lihat `sfx/SOUND_STYLE.md`),
+satu tingkat skor menentukan cue dan efek yang sama.
+
+Tombol **Efek CRT** tersedia di **Pengaturan**, bersama Motion dan Suara. Tombol ini mengatur vignette, phosphor RGB, scanline statis, bloom berwarna, serta gelombang horizontal pelan. Bloom kini hanya pada huruf display; teks baca tetap tajam.
+
+Judul rekap memotong garis bingkai seperti menu konsol lama.
 Logo beranda memakai kedip lampu cepat bertahap (2,4–3,1 detik). Logo navbar
 tetap menyala stabil; keduanya memakai bloom lokal tiga lapis saat CRT on. Motion off, reduced
 motion, CRT off, atau tab tersembunyi menghentikan kedip; bloom tetap ada saat

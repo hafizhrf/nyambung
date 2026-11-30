@@ -1,0 +1,63 @@
+{
+  "name": "toggle",
+  "description": "Two-note on: G5 -> C6 quick square steps.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.035,
+        "release": 0.01,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.03,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.045
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -21,
+    "peak_db": -1,
+    "highpass": 300
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.08,
+      0.16
+    ]
+  }
+}

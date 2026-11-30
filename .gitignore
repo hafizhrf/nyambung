@@ -16,3 +16,4 @@ test-results/
 *.sqlite-wal
 *.sqlite.zip
 __MACOSX/
+sfx/preview/

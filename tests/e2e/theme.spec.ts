@@ -23,25 +23,29 @@ test('arcade theme ignores old light preferences and CRT persists across game an
   await expect(page.locator('main')).toHaveCSS('filter','none');
   await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.fonts.check('24px "Arcade Pixel"'))).toBe(true);
+  // Reading text uses Pixelify Sans; Press Start 2P stays on display type only.
+  expect(await page.evaluate(()=>document.fonts.check('16px "Pixelify Sans Variable"'))).toBe(true);
+  expect(await page.locator('.lobby-card-text').first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Pixelify Sans');
+  expect(await page.locator('.lobby-card-title').first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Arcade Pixel');
   expect(await page.locator('body *').evaluateAll(nodes=>nodes.filter(el=>el.textContent?.trim()&&el.getClientRects().length).every(el=>getComputedStyle(el).fontStyle==='normal'))).toBe(true);
   await expect(page.locator('.site-footer,.lobby-example,.lobby-rules')).toHaveCount(0);
   await crt.click();
   await expect(page.locator('html')).toHaveAttribute('data-crt','off');
   await expect(page.locator('.crt-screen')).toHaveCSS('filter','none');
   await expect(page.locator('.daily-lobby')).toHaveCSS('filter','none');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#08090d');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#0e0c1a');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme','arcade');
   await page.getByRole('button',{name:'Pengaturan'}).click();
   await expect(crt).toHaveAttribute('aria-pressed','false');
   await page.getByRole('button',{name:'Tutup',exact:true}).click();
   await page.getByRole('button',{name:'Cara bermain'}).click();
-  await expect(page.getByRole('dialog')).toHaveCSS('background-color','rgb(16, 16, 23)');
+  await expect(page.getByRole('dialog')).toHaveCSS('background-color','rgb(23, 20, 42)');
   await page.screenshot({path:'test-results/arcade-help.png'});
   await page.getByRole('button',{name:'Tutup',exact:true}).click();
   await page.getByRole('button',{name:'Main',exact:true}).click();
-  await expect(page.locator('.game-paper')).toHaveCSS('background-color','rgb(16, 16, 23)');
-  await expect(page.getByRole('textbox')).toHaveCSS('color','rgb(240, 233, 203)');
+  await expect(page.locator('.game-paper')).toHaveCSS('background-color','rgb(23, 20, 42)');
+  await expect(page.getByRole('textbox')).toHaveCSS('color','rgb(243, 236, 210)');
   await page.screenshot({path:'test-results/arcade-crt-off.png'});
   await page.getByRole('button',{name:'Pengaturan'}).click();
   await crt.click();
@@ -184,23 +188,26 @@ test('CRT keeps painted corner controls aligned with hover and click targets',as
 });
 
 
-test('home logo flickers while navbar stays steady and Motion preferences preserve bloom',async({page})=>{
+test('home and navbar logos flicker, and Motion preferences stop them but keep bloom',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
-  const brand=page.locator('.brand'),lamp=page.locator('.start-logo .marquee-flicker').first();
+  const brand=page.locator('.brand'),brandLamp=page.locator('.brand .marquee-flicker').first(),lamp=page.locator('.start-logo .marquee-flicker').first();
   await expect(brand).toHaveCSS('animation-name','none');
+  await expect(brandLamp).toHaveCSS('animation-name','crt-logo-flicker');
+  await expect(page.locator('.brand-period')).toHaveCSS('animation-name','brand-cursor');
   await expect(lamp).toHaveCSS('animation-name','crt-logo-flicker');
   expect(await lamp.evaluate(el=>parseFloat(getComputedStyle(el).animationDuration))).toBeLessThan(4);
   expect(await brand.evaluate(el=>getComputedStyle(el).textShadow)).toContain('20px');
   await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
   await page.getByRole('button',{name:'Motion on',exact:true}).click();
-  await expect(brand).toHaveCSS('animation-name','none');await expect(lamp).toHaveCSS('animation-name','none');
+  await expect(brandLamp).toHaveCSS('animation-name','none');await expect(lamp).toHaveCSS('animation-name','none');
+  await expect(page.locator('.brand-period')).toHaveCSS('animation-name','none');
   expect(await brand.evaluate(el=>getComputedStyle(el).textShadow)).not.toBe('none');
   await page.getByRole('button',{name:'Motion off',exact:true}).click();
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(brand).toHaveCSS('animation-name','none');await expect(lamp).toHaveCSS('animation-name','none');
+  await expect(brandLamp).toHaveCSS('animation-name','none');await expect(lamp).toHaveCSS('animation-name','none');
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(brand).toHaveCSS('animation-name','none');
+  await expect(brandLamp).toHaveCSS('animation-name','crt-logo-flicker');
   await page.getByRole('button',{name:'Efek CRT',exact:true}).click();
-  await expect(brand).toHaveCSS('animation-name','none');await expect(brand).toHaveCSS('text-shadow','none');
+  await expect(brandLamp).toHaveCSS('animation-name','none');await expect(brand).toHaveCSS('text-shadow','none');
 });

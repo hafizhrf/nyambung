@@ -1,0 +1,49 @@
+{
+  "name": "answered",
+  "description": "Another player answered: soft triangle E5 -> A5, quieter than submit.",
+  "layers": [
+    {
+      "wave": "triangle",
+      "freq": 659.26,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.04,
+        "release": 0.01,
+        "curve": 2.5
+      },
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 880.0,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.03,
+        "release": 0.08,
+        "curve": 2.5
+      },
+      "gain_db": 0,
+      "at": [
+        0.05
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -21,
+    "peak_db": -1,
+    "highpass": 250
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.1,
+      0.2
+    ]
+  }
+}

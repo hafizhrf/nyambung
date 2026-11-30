@@ -1,0 +1,56 @@
+{
+  "name": "score_low",
+  "description": "Modest score: single E5 square note with triangle under.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 659.26,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.05,
+        "release": 0.15,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 329.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.05,
+        "release": 0.15,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -16,
+    "peak_db": -1,
+    "highpass": 150
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.15,
+      0.28
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "open",
+  "description": "Dialog open: rising C5-E5-G5-C6 blip run.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.024,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 659.26,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.024,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.03
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.024,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.06
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.02,
+        "release": 0.06,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.09
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -21,
+    "peak_db": -1,
+    "highpass": 250
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.1,
+      0.22
+    ]
+  }
+}

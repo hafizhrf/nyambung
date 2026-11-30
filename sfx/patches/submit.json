@@ -1,0 +1,114 @@
+{
+  "name": "submit",
+  "description": "Confirm press: noise tick + square G5 -> C6 (60 + 120 ms) with triangle an octave below.",
+  "layers": [
+    {
+      "wave": "noise",
+      "env": {
+        "attack": 0.0005,
+        "hold": 0.001,
+        "release": 0.008,
+        "curve": 3
+      },
+      "filters": [
+        {
+          "type": "highpass",
+          "cutoff": 3000
+        },
+        {
+          "type": "lowpass",
+          "cutoff": 9000
+        }
+      ],
+      "gain_db": -12,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.048,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6500
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 391.995,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.048,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.04,
+        "release": 0.09,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 6500
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.06
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.04,
+        "release": 0.09,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.06
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -16,
+    "peak_db": -1,
+    "highpass": 150
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.14,
+      0.26
+    ]
+  }
+}

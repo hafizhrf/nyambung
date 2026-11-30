@@ -19,6 +19,8 @@ import { api, apiBase, uploadAvatar } from "./api";
 import { platform } from "./platform";
 import { MabarCanvas, DrawingPreview } from "./MabarCanvas";
 import { createMabarImage } from "./mabarImage";
+import { useSound } from "./sound";
+import { playFx } from "./fx";
 import { downloadImage } from "./shareImage";
 const defaults: Record<RoomSettings["mode"], [number, number]> = {
   quick: [10, 20],
@@ -651,6 +653,35 @@ export function Mabar({
   const time = m?.deadline
     ? Math.max(0, Math.ceil((m.deadline - now - offset.current) / 1000))
     : 0;
+  // Sound and pixel feedback come from comparing room snapshots, so reconnects and repeated socket
+  // messages never replay a cue: only a real change in phase, turn, lives or roster does.
+  const playCue = useSound();
+  const heard = useRef<{ match?: string; phase?: string; turn?: string; time?: number; lives?: Record<string, number>; out?: number; answered?: number; submitted?: boolean; messages?: number; members?: number } | null>(null);
+  useEffect(() => {
+    if (!room || !active) { heard.current = null; return; }
+    const before = heard.current;
+    const sameMatch = !!before && before.match === m?.id;
+    const at = (selector: string) => scene.current?.querySelector(selector);
+    heard.current = { match: m?.id, phase: m?.phase, turn: m?.turn, time, lives: m?.lives, out: m?.eliminated?.length ?? 0, answered: m?.answered?.length ?? 0, submitted: m?.submitted, messages: room.messages.length, members: room.members.length };
+    if (!before) return;
+    if (room.members.length > (before.members ?? 0) && lobby) playCue('join');
+    const last = room.messages.at(-1);
+    if (room.messages.length > (before.messages ?? 0) && last && last.playerId !== room.self) playCue('chat');
+    if (!m) return;
+    if (m.phase === 'countdown' && time > 0 && (!sameMatch || before.phase !== 'countdown' || before.time !== time)) { playCue('countdown_tick'); playFx('countdown-pop', at('.countdown')); return; }
+    if (m.phase === 'playing' && sameMatch && before.phase === 'countdown') playCue('countdown_go');
+    if (m.mode === 'word' && m.phase === 'playing' && m.turn === room.self && (before.turn !== m.turn || before.phase !== 'playing')) playCue('your_turn');
+    const myClock = m.mode !== 'word' || m.turn === room.self;
+    if (m.phase === 'playing' && myClock && !m.submitted && time > 0 && time <= 5 && sameMatch && before.time !== time) playCue('timer_warn');
+    if (sameMatch && m.submitted && !before.submitted) playCue('submit');
+    if (sameMatch && m.mode === 'quick' && (m.answered?.length ?? 0) > (before.answered ?? 0) && m.answered?.at(-1) !== room.self) playCue('answered');
+    if (sameMatch && (m.eliminated?.length ?? 0) > (before.out ?? 0)) { playCue('eliminated'); setTimeout(() => playFx('eliminated-poof', at('.reveal-answer')), 40); }
+    else if (sameMatch && m.lives && before.lives && Object.entries(m.lives).some(([id, left]) => left < (before.lives![id] ?? left))) { playCue('life_lost'); setTimeout(() => playFx('heart-break', at('.reveal-answer')), 40); }
+    if (m.phase === 'results' && before.phase !== 'results') {
+      if (self && !self.spectator && self.rank === 1) { playCue('win'); setTimeout(() => playFx('winner-fireworks', at('.mabar-podium li[data-rank="1"]') ?? at('.mabar-results')), 80); }
+      else playCue('results');
+    }
+  }, [room, time, active]);
   const join = (id: string) =>
     run(async () => {
       const r = await api<RoomView>(
@@ -1415,6 +1446,7 @@ export function Mabar({
                         void run(async () => {
                           try { await send("answer", input); }
                           catch(error) {
+                            playCue('invalid');
                             if(m.mode==='word'&&(error as Error).message===WORD_ALREADY_USED) {
                               answerField.current?.focus();
                               answerShake.current?.cancel();

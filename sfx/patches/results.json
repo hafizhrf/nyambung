@@ -1,0 +1,252 @@
+{
+  "name": "results",
+  "description": "Victory jingle: C5-E5-G5, E5-G5, held C6 with G5 harmony and triangle bass (~1.4 s).",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.08000000000000002,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 261.625,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.08000000000000002,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 659.26,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.08000000000000002,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.1
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 329.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.08000000000000002,
+        "release": 0.05,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.1
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.2
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 391.995,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.06,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.2
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 659.26,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.33
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 329.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.33
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.43
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 391.995,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.07,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "gain_db": -10,
+      "at": [
+        0.43
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 1046.5,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.45,
+        "release": 0.45,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.55
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": 523.25,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.45,
+        "release": 0.45,
+        "curve": 2.5
+      },
+      "gain_db": -8,
+      "at": [
+        0.55
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 783.99,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.45,
+        "release": 0.45,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 7000
+        }
+      ],
+      "gain_db": -9,
+      "at": [
+        0.55
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -14,
+    "peak_db": -1,
+    "highpass": 150
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      1.2,
+      1.65
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "name": "eliminated",
+  "description": "Eliminated: slow falling G4-E4-D4-C4 then a long C4 -> C3 droop.",
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 392.0,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.12,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 3500
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.0
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 329.63,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.12,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 3500
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.15
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 293.66,
+      "env": {
+        "attack": 0.001,
+        "hold": 0.12,
+        "release": 0.03,
+        "curve": 2.5
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 3500
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.3
+      ]
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": [
+        [
+          0,
+          261.63
+        ],
+        [
+          0.15,
+          261.63
+        ],
+        [
+          0.6,
+          130.81
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.3,
+        "release": 0.3,
+        "curve": 2
+      },
+      "filters": [
+        {
+          "type": "lowpass",
+          "cutoff": 3000
+        }
+      ],
+      "gain_db": 0,
+      "at": [
+        0.45
+      ]
+    },
+    {
+      "wave": "triangle",
+      "freq": [
+        [
+          0,
+          196.0
+        ],
+        [
+          0.15,
+          196.0
+        ],
+        [
+          0.15,
+          164.81
+        ],
+        [
+          0.3,
+          164.81
+        ],
+        [
+          0.3,
+          146.83
+        ],
+        [
+          0.45,
+          146.83
+        ],
+        [
+          0.45,
+          130.81
+        ],
+        [
+          0.6,
+          130.81
+        ],
+        [
+          1.05,
+          65.405
+        ]
+      ],
+      "env": {
+        "attack": 0.001,
+        "hold": 0.75,
+        "release": 0.3,
+        "curve": 2
+      },
+      "gain_db": -6,
+      "at": [
+        0.0
+      ]
+    }
+  ],
+  "master": {
+    "lufs": -15,
+    "peak_db": -1,
+    "highpass": 60
+  },
+  "vary": {
+    "pitch": 0.5,
+    "gain_db": 1
+  },
+  "expect": {
+    "duration": [
+      0.9,
+      1.2
+    ],
+    "centroid": [
+      200,
+      2000
+    ]
+  }
+}

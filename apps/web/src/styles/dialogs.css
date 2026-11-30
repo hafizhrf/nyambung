@@ -1,0 +1,83 @@
+/* Recap and comparisons. */
+/* Dialogs, archive, share, player room and server ranking. */
+.modal { container-type:inline-size; min-width:0; position:fixed; inset:0; margin:auto; padding:0; width:calc(100% - 32px); max-width:560px; max-height:90dvh; overflow:auto; color:var(--ink); }
+.modal::backdrop { background:#06050ed9; }
+.modal-inner { min-width:0; padding:clamp(12px,4cqw,26px); }
+.modal header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+.modal h2 { color:var(--gold); font-weight:400; font-size:clamp(16px,4.8cqw,26px); min-width:0; overflow-wrap:anywhere; margin:0; line-height:1.2; }
+.modal-lead { color:var(--ink); font-size:14px; line-height:1.6; }
+.help-list { list-style:none; padding:0; margin:16px 0; }
+.help-list li { border-top:1px solid var(--line); padding:12px 0; }
+.help-list strong { font-size:13px; color:var(--purple); font-weight:400; }
+.help-list p,.help-note p { margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--muted); }
+.help-list b { color:var(--ink); font-weight:400; }
+.help-note { padding:12px; border:1px solid var(--line); background:var(--raised); }
+.help-note p { margin:0; }
+.help-small { font-size:12px; line-height:1.5; color:var(--muted); margin:16px 0; }
+.full-button { width:100%; }
+.stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.stats-grid>div { min-width:0; padding:clamp(8px,3cqw,16px); border:1px solid var(--gold-deep); background:#1f1a12; text-align:center; }
+.stats-grid strong { display:block; font-size:clamp(16px,7cqw,36px); color:var(--gold); font-weight:400; }
+.stats-grid span { display:block; overflow-wrap:anywhere; line-height:1.5; margin-top:8px; font-size:clamp(8px,2.4cqw,12px); color:var(--muted); }
+.skip-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+.archive-intro,.archive-loading,.archive-empty { font-size:13px; line-height:1.5; color:var(--muted); }
+.archive-list { list-style:none; padding:0; margin:0; max-height:min(50dvh,360px); overflow:auto; overscroll-behavior:contain; }
+.archive-list li+li { border-top:1px solid var(--line); }
+.archive-entry { width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; border:0; padding:14px 8px; background:none; text-align:left; }
+.archive-entry:hover:not(:disabled) { background:var(--raised); }
+.archive-entry>span:first-child { display:grid; gap:5px; }
+.archive-entry strong { font-size:14px; font-weight:400; }
+.archive-entry time { color:var(--muted); font-size:11px; }
+.archive-status { display:flex; align-items:center; gap:4px; color:var(--purple); font-size:11px; white-space:nowrap; }
+.archive-status.completed { color:var(--green); }
+.archive-more { width:100%; margin-top:12px; }
+.share-image-preview { display:block; width:auto; max-width:100%; height:auto; max-height:52dvh; margin:0 auto 16px; border:1px solid var(--line); }
+.share-image-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+.share-image-actions button,.share-image-actions a { font-size:12px; }
+.share-image-note { text-align:center; font-size:12px; line-height:1.5; color:var(--muted); margin:12px 0 0; }
+.room-trigger { display:flex; align-items:center; position:relative; gap:6px; padding:5px 8px; min-height:32px; border:1px solid var(--line); background:var(--raised); font-size:11px; }
+.room-avatar-stack { display:flex; }
+.player-avatar { display:inline-grid; place-items:center; position:relative; overflow:hidden; width:34px; height:34px; flex:none; background:var(--raised); color:var(--purple); font-size:14px; }
+.player-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.room-avatar-stack .player-avatar { width:22px; height:22px; border:2px solid var(--paper); font-size:10px; }
+.room-avatar-stack .player-avatar+.player-avatar { margin-left:-6px; }
+.room-live-badge { display:none; }
+.room-live-summary { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; margin:12px 0; }
+.live-dot { width:7px; height:7px; flex:none; background:var(--green); }
+.room-live-summary[data-live='false'] .live-dot { background:var(--muted); }
+.room-trigger[data-live='true'] .room-player-count { color:var(--green); }
+.room-players { list-style:none; padding:0; margin:12px 0 20px; max-height:40dvh; overflow:auto; }
+.room-players li { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+.room-players li>div { flex:1; min-width:0; }
+.room-players strong { display:block; font-weight:400; font-size:14px; overflow-wrap:anywhere; }
+.room-players span:not(.player-avatar) { color:var(--muted); font-size:11px; }
+.room-players b { font-weight:400; font-size:12px; color:var(--gold); }
+main:has(.results-page) { display:flex; flex-direction:column; align-items:stretch; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding-block:32px 16px; scroll-padding-block:32px 16px; }
+.server-scores { width:100%; border:1px solid var(--line); background:var(--paper); padding:10px 12px; margin:6px 0; text-align:left; }
+.server-scores-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.server-scores-heading h2 { font-size:14px; font-weight:400; color:var(--purple); margin:0; }
+.server-scores-heading>span,.server-scores p { font-size:11px; color:var(--muted); }
+.server-score-list { list-style:none; margin:6px 0 0; padding:0; max-height:190px; overflow:auto; overscroll-behavior:contain; }
+.server-score-list li { display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:12px; }
+.server-score-list .player-avatar { width:25px; height:25px; font-size:10px; }
+.server-score-rank { width:24px; flex:none; color:var(--muted); font-size:10px; }
+.server-score-list strong { flex:1; min-width:0; font-weight:400; overflow-wrap:anywhere; }
+.server-score-list b { color:var(--gold); font-weight:400; }
+.server-score-list .is-you strong { color:var(--green); }
+/* Discord handshake is its own cartridge loading screen. */
+.activity-loading { width:min(100%,400px); margin:auto; padding:24px 16px; text-align:center; }
+.activity-loading-symbol { position:relative; display:grid; place-items:center; width:72px; height:72px; margin:0 auto 24px; border:2px solid var(--purple); background:var(--raised); color:var(--gold); }
+.activity-loading-symbol>span { position:absolute; inset:-7px; border:2px dashed var(--gold); }
+.activity-loading h1 { font-size:24px; font-weight:400; color:var(--gold); margin:0 0 12px; }
+.activity-loading [role='status'] p { font-size:14px; color:var(--muted); line-height:1.5; margin:0; }
+.activity-loading-steps { display:flex; justify-content:center; align-items:center; gap:20px; list-style:none; margin:24px 0; padding:0; }
+.activity-loading-steps li { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+.activity-loading-steps li>span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--line); }
+.activity-loading-steps [data-state='current'],.activity-loading-steps [data-state='done'] { color:var(--green); }
+.activity-loading-steps i { display:block; width:6px; height:6px; background:var(--green); animation:loading-breathe 1s ease-in-out infinite alternate; }
+.activity-loading-note { font-size:12px; line-height:1.5; color:var(--muted); margin:auto; max-width:310px; }
+.activity-loading-note>span { display:block; margin-top:8px; }
+.activity-loading.has-error .activity-loading-symbol { color:var(--red); }
+.spin { animation:spin .8s steps(8,end) infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes loading-breathe { from { opacity:.35; } to { opacity:1; } }

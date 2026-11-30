@@ -1,0 +1,112 @@
+@font-face { font-family:'Arcade Pixel'; src:url('/assets/arcade/press-start-2p.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+/*
+  Nyambung cabinet tokens.
+  Two faces: Press Start 2P (display) for the logo, headings and numbers; Pixelify Sans (UI) for
+  everything people read, including the words on the board. Pixelify has a small x-height, so
+  font-size-adjust lifts it to the optical size the old all-display layout was tuned for.
+*/
+:root {
+  color-scheme:dark;
+  --font-display:'Arcade Pixel',monospace;
+  --font-ui:'Pixelify Sans Variable','Arcade Pixel',system-ui,sans-serif;
+  --ui-adjust:ex-height .63;
+  /* Surfaces: a deep indigo cabinet, never flat black. */
+  --canvas:#0e0c1a; --paper:#17142a; --raised:#221d3b; --field:#0b0a15;
+  --line:#352e57; --line-strong:#4d4378;
+  --ink:#f3ecd2; --muted:#a39bbf;
+  /* Accents: gold is the marquee and the primary action; green and lilac are the two clue sides. */
+  --gold:#f2c14e; --gold-deep:#8a6420; --gold-soft:#ffe39a;
+  --green:#8ee07a; --green-deep:#3c6b3d;
+  --purple:#b49cff; --purple-deep:#4b3a86;
+  --red:#ff6b6b; --red-deep:#6b1d22;
+  --blue:#8b9eff;
+  --button-fill:var(--gold); --perfect-button:var(--green); --perfect-shadow:var(--green-deep);
+  /* Pixel depth: a lit top-left edge, a shaded bottom-right edge and a hard drop. */
+  --bevel:inset 2px 2px 0 #ffffff12,inset -2px -2px 0 #00000066;
+  --drop:4px 4px 0 #05040b;
+  font-family:var(--font-ui); font-size-adjust:var(--ui-adjust); line-height:1.3; font-synthesis:none;
+  background:var(--canvas); color:var(--ink);
+}
+* { box-sizing:border-box; font-style:normal; }
+em,i,cite,var,address { font-style:normal; }
+html,body,#root { height:100%; overflow:hidden; overscroll-behavior:none; }
+body { margin:0; min-width:320px; background:radial-gradient(120% 80% at 50% 0%,#1d1838 0%,var(--canvas) 60%) fixed,var(--canvas); }
+button,input,textarea,select { font:inherit; font-size-adjust:inherit; color:inherit; }
+button,a,input { -webkit-tap-highlight-color:transparent; }
+button { cursor:pointer; touch-action:manipulation; }
+button:disabled { cursor:default; opacity:.45; }
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+::selection { background:var(--purple-deep); color:#fff; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* Display face: logo, headings and every number that is a score. */
+:is(.brand,.start-logo,.daily-lobby h1,.lobby-card-title,.total-pill b,.round-count,.score-block strong,.grand-score strong,.results-page h1,.row-score,.stats-grid strong,.modal h2,.comparison-summary strong,.countdown,.mabar-heading h1,.mabar-results h3,.podium-rank,.player-score,.activity-loading h1,.mini-brand,.top-answers-list strong,.server-score-list b,.arcade-frame-title) { font-family:var(--font-display); font-size-adjust:none; font-weight:400; }
+/* Game words: chunky UI face, bold, so long Indonesian words stay whole. */
+:is(.clue strong,.answer-node strong,.best-answer>strong,.result-words>strong,.clue-chips strong,.reveal-answer,.chain-word,.word-next b,.mini-status>strong,.mini-clues>span,.top-answer-word) { font-family:var(--font-ui); font-weight:700; letter-spacing:.02em; }
+/* CRT glow and texture preserve native layout and pointer coordinates. */
+.crt-screen { position:relative; width:100%; height:100%; }
+html[data-crt='on'] body::before,html[data-crt='on'] body::after { content:''; position:fixed; inset:0; pointer-events:none; }
+html[data-crt='on'] body::before { z-index:99; background:radial-gradient(ellipse at 50% 48%,transparent 45%,#00000066 100%),radial-gradient(ellipse at 50% -40%,#e5f3ff0a,transparent 65%); }
+/* RGB columns crossed by dark rows form small phosphor cells, not white stripes. */
+html[data-crt='on'] body::after { z-index:100; background:repeating-linear-gradient(0deg,transparent 0 2px,#0000003d 2px 3px),repeating-linear-gradient(90deg,#ff606003 0 1px,#60ff6003 1px 2px,#6080ff03 2px 3px,#0002 3px 4px); }
+/* Bloom only on display type; reading text stays crisp. */
+html[data-crt='on'] :is(.brand,.grand-score strong,.answer-node strong,.start-logo,.row-score,.comparison-summary strong,.results-page h1,.daily-lobby h1,.countdown,.total-pill b,.score-block strong) { text-shadow:0 0 2px currentColor,0 0 9px color-mix(in srgb,currentColor 70%,transparent),0 0 20px color-mix(in srgb,currentColor 35%,transparent); }
+html[data-crt='on'] .clue strong { text-shadow:0 0 8px color-mix(in srgb,currentColor 45%,transparent); }
+html[data-crt='on'] :is(.arcade-panel,.modal,.mabar-arena) { box-shadow:var(--bevel),var(--drop),0 0 18px #f2c14e1a; }
+html[data-crt='on'] :is(.mabar-title h1,.mabar-kicker,.mabar-results h3) { text-shadow:0 0 2px currentColor,0 0 10px color-mix(in srgb,currentColor 55%,transparent); }
+@media(max-width:600px),(max-height:400px) {
+ html[data-crt='on'] body::after { opacity:.75; }
+ html[data-crt='on'] body::before { opacity:.6; }
+}
+/* Animate only a transparent gradient: no backdrop readback or SVG filter passes. */
+.crt-scan-beam { display:none; pointer-events:none; }
+@keyframes crt-scan { from { transform:translateY(-16dvh); } to { transform:translateY(100dvh); } }
+@media(prefers-reduced-motion:no-preference) {
+ html[data-crt-signal='on'] .crt-scan-beam { display:block; position:fixed; inset:0 0 auto; height:16dvh; z-index:98; background:linear-gradient(transparent 0%,#c1e9ff03 38%,#d7f3ff0a 48%,#e4f5ff12 50%,#c1e9ff08 52%,transparent 100%); will-change:transform; animation:crt-scan 12s linear infinite; }
+}
+.pixel-icon { display:inline-block; flex:none; width:24px; height:24px; background:#fff; mask-image:url('/assets/dungeon/dungeon-mode.png'); mask-mode:luminance; mask-size:384px 384px; mask-position:calc(var(--glyph-x) * -24px) calc(var(--glyph-y) * -24px); image-rendering:pixelated; }
+.site-shell { isolation:isolate; position:fixed; top:var(--viewport-top,0px); left:0; right:0; height:var(--app-height,100dvh); padding:10px 20px 14px; display:grid; grid-template-rows:52px minmax(0,1fr); grid-template-columns:minmax(0,1fr); container:app / size; transition:grid-template-rows .3s,padding .3s; }
+/* The HUD bar: one raised strip that holds the brand, the mode tabs and the menu. */
+.site-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 8px 0 12px; border:2px solid var(--line-strong); background:var(--paper); box-shadow:var(--bevel),var(--drop); overflow:hidden; transition:transform .3s,opacity .25s; }
+.brand { display:inline-flex; align-items:center; gap:10px; background:none; border:0; padding:0; color:var(--gold); font-size:18px; line-height:1; letter-spacing:0; text-transform:uppercase; }
+.brand-icon { display:grid; place-items:center; width:30px; height:30px; border:2px solid var(--gold); color:var(--gold); background:#2b2340; box-shadow:inset -2px -2px 0 #0007; }
+.brand-word { white-space:nowrap; }
+.brand-period { color:var(--purple); }
+.site-header nav { display:flex; align-items:center; gap:4px; }
+.icon-button { display:inline-grid; place-items:center; border:2px solid transparent; background:none; color:var(--muted); padding:8px; min-width:32px; min-height:32px; }
+.icon-button:hover,.icon-button[aria-pressed='true'] { color:var(--gold); background:var(--raised); border-color:var(--line-strong); }
+.crt-button .pixel-icon { background:currentColor; }
+main { min-width:0; grid-template-columns:minmax(0,1fr); min-height:0; display:grid; align-items:center; padding:16px 0; }
+main:focus { outline:none; }
+/* Buttons: a pressable key with a bevel and a hard drop that collapses on press. */
+.primary-button,.secondary-button { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:44px; padding:12px 18px; border:2px solid var(--gold); border-radius:0; background:var(--button-fill); color:#1a1206; box-shadow:inset 2px 2px 0 #fff6,inset -2px -2px 0 #0003,0 4px 0 var(--gold-deep); font-size:12px; font-weight:600; line-height:1.2; text-decoration:none; }
+.primary-button:hover:not(:disabled) { background:var(--gold-soft); }
+.primary-button:active:not(:disabled) { transform:translateY(2px); box-shadow:inset 2px 2px 0 #fff6,inset -2px -2px 0 #0003,0 2px 0 var(--gold-deep); }
+.secondary-button { color:var(--purple); background:var(--raised); border-color:var(--purple-deep); box-shadow:var(--bevel),0 4px 0 #120e22; }
+.secondary-button:hover:not(:disabled) { background:#2e2650; border-color:var(--purple); }
+.text-button,.archive-trigger { display:inline-flex; justify-content:center; align-items:center; gap:6px; border:0; background:none; padding:6px 0; color:var(--purple); font-size:11px; }
+.text-button:hover,.archive-trigger:hover { color:var(--gold); }
+.micro,.eyebrow { display:block; font-size:9px; font-weight:400; color:var(--muted); }
+.error-message { color:var(--red); background:#2c1420; border-left:3px solid var(--red); padding:8px 10px; font-size:11px; line-height:1.5; margin:8px 0 0; overflow-wrap:anywhere; }
+.error-message button { border:0; background:none; text-decoration:underline; margin-left:4px; color:inherit; }
+.archive-trigger { white-space:nowrap; }
+.fx-layer { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:97; image-rendering:pixelated; }
+/* Pixel loader: four blocks light in turn, like a cartridge being read. */
+.pixel-loader { display:inline-flex; align-items:center; gap:4px; vertical-align:middle; }
+.pixel-loader i { display:block; width:.4em; min-width:6px; height:.4em; min-height:6px; background:currentColor; opacity:.25; }
+.pixel-skeleton { display:inline-block; width:12ch; max-width:100%; height:1em; vertical-align:middle; background:repeating-linear-gradient(90deg,var(--line-strong) 0 8px,transparent 8px 12px); opacity:.6; }
+@keyframes pixel-load { 0%,24% { opacity:1; } 25%,100% { opacity:.25; } }
+@keyframes pixel-skeleton { to { background-position:24px 0; } }
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-motion='off']) .pixel-loader i { animation:pixel-load .8s steps(1,end) infinite; }
+ html:not([data-motion='off']) .pixel-loader i:nth-child(2) { animation-delay:.2s; }
+ html:not([data-motion='off']) .pixel-loader i:nth-child(3) { animation-delay:.4s; }
+ html:not([data-motion='off']) .pixel-loader i:nth-child(4) { animation-delay:.6s; }
+ html:not([data-motion='off']) .pixel-skeleton { animation:pixel-skeleton .6s steps(3,end) infinite; }
+}
+/* The navbar logo keeps a slower, sparser lamp dropout than the home marquee; the period blinks like a cursor. */
+@keyframes brand-cursor { 0%,49% { opacity:1; } 50%,100% { opacity:.15; } }
+@media(prefers-reduced-motion:no-preference) {
+ html[data-crt-signal='on'] .brand .marquee-flicker { animation:crt-logo-flicker 3.4s steps(1,end) -.8s infinite; }
+ html[data-crt-signal='on'] .brand .marquee-flicker:nth-of-type(2) { animation-duration:4.3s; animation-delay:-2.6s; }
+ html:not([data-motion='off']) .brand-period { animation:brand-cursor 1.1s steps(1,end) infinite; }
+}

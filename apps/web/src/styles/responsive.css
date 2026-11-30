@@ -1,0 +1,111 @@
+/* Responsive cabinet: keep the input anchored to the bottom of its panel. */
+@media(max-width:600px) {
+ .site-shell { padding:6px 12px 10px; grid-template-rows:44px minmax(0,1fr); }
+ .brand { font-size:14px; gap:6px; }
+ .brand-icon { width:26px; height:26px; }
+ .brand-icon .pixel-icon { transform:scale(.75); }
+ .site-header nav { gap:0; }
+ .icon-button { padding:6px; }
+ main { padding:10px 0; }
+ .game-page { gap:6px; grid-template-rows:30px 48px minmax(0,1fr); }
+ .game-mode { font-size:11px; }
+ .total-pill { font-size:12px; padding:5px 7px; }
+ .total-pill small { font-size:9px; }
+ .game-paper { padding:16px 12px; gap:8px; }
+ .game-paper .clue strong { font-size:clamp(16px,4.5cqw,24px); }
+ .game-paper .three-clues .clue strong { font-size:clamp(14px,4cqw,20px); }
+ .game-paper .answer-node strong { font-size:clamp(20px,5.5cqw,28px); }
+ .game-paper .best-answer>strong { font-size:clamp(14px,4cqw,24px); }
+ .game-paper .score-block small { display:block; }
+ .clue-grid { gap:10px; }
+ .clue { padding:10px 4px; }
+ .clue strong { font-size:24px; }
+ .clue-strength { font-size:7px; }
+ .three-clues .clue-grid { gap:6px; }
+ .three-clues .clue strong { font-size:19px; }
+ .connection-branches { height:36px; }
+ .answer-node { display:flex; align-items:center; justify-content:center; width:min(240px,90%); min-height:58px; padding:8px; }
+ .answer-node strong { font-size:28px; }
+ .answer-form,.stage-result { min-height:132px; padding-top:10px; }
+ .input-wrap input { font-size:16px; padding:6px; }
+ .input-wrap .primary-button { padding:7px; }
+ .score-block small { font-size:9px; }
+ .rank-note { font-size:8px; }
+ .stage-result { gap:8px; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); }
+ .best-answer { padding-left:10px; }
+ .best-answer>strong { font-size:20px; }
+ .best-answer p { font-size:10px; }
+ .micro { font-size:8px; }
+ .modal-inner { padding:clamp(12px,4cqw,18px); }
+ .modal h2 { font-size:clamp(16px,4.8cqw,22px); }
+ .room-player-count { display:none; }
+ .room-trigger { padding:4px; }
+ .room-avatar-stack .player-avatar:not(:first-child) { display:none; }
+ .room-live-badge { display:grid; place-items:center; position:absolute; right:-2px; top:-4px; min-width:12px; height:12px; background:var(--green); color:#111; font-size:8px; }
+}
+@media(max-width:360px) {
+ .site-header { gap:6px; }
+ .site-header .brand { font-size:12px; gap:4px; }
+ .site-header .icon-button { min-width:30px; padding:5px; }
+ .site-header .brand-icon { width:22px; height:22px; }
+ .game-paper .clue strong { font-size:14px; }
+ .game-paper .three-clues .clue strong { font-size:11px; }
+ .game-paper .answer-node strong { font-size:20px; }
+ .game-paper .best-answer>strong { font-size:14px; }
+ .game-paper .score-block small { display:block; }
+ .site-header:has(.room-trigger) .brand { font-size:12px; gap:4px; }
+ .site-header:has(.room-trigger) .brand-icon { display:none; }
+ .site-header:has(.room-trigger) .icon-button { min-width:30px; padding:5px; }
+ .site-header:has(.room-trigger) { gap:6px; }
+ .site-header:has(.room-trigger) nav { gap:2px; }
+}
+@container app (max-height:650px) {
+ main { padding:6px 0; }
+ .game-page { grid-template-rows:28px 44px minmax(0,1fr); gap:4px; }
+ .game-paper { padding:12px; gap:6px; }
+ .clue { padding:7px 4px; }
+ .clue strong { font-size:24px; }
+ .clue-strength { margin-top:4px; }
+ .connection-branches { height:26px; }
+ .answer-node { min-height:50px; padding:6px; }
+ .answer-node strong { font-size:26px; }
+ .reward-label { margin-top:4px; }
+ .answer-form,.stage-result { min-height:112px; padding-top:8px; }
+}
+@container app (max-height:480px) {
+ .game-page { grid-template-rows:40px minmax(0,1fr); }
+ .game-topline { display:none; }
+ .game-paper { padding:10px; }
+ .clue strong { font-size:22px; }
+ .clue-strength { font-size:7px; margin-top:2px; }
+ .connection-branches { height:16px; }
+ .answer-node { min-height:34px; padding:4px; }
+ .answer-node strong { font-size:24px; }
+ .reward-label { font-size:8px; min-height:10px; line-height:10px; margin-top:3px; }
+ .answer-form,.stage-result { min-height:0; padding-top:6px; }
+ .input-meta { margin-top:2px; }
+ .input-wrap input,.input-wrap .primary-button { min-height:34px; }
+ .best-answer>strong { font-size:20px; }
+ .best-answer p { font-size:9px; }
+ .next-button { min-height:34px; padding:6px 10px; }
+ .activity-loading { padding:8px; }
+ .activity-loading-symbol { width:42px; height:42px; margin-bottom:14px; }
+ .activity-loading-steps { margin:14px 0; }
+ .activity-loading h1 { font-size:20px; }
+}
+@container app (max-height:520px) and (min-width:560px) {
+ .game-paper { flex-direction:row; align-items:center; gap:20px; }
+ .game-paper>.connection-board { width:50%; }
+ .answer-form,.stage-result { width:50%; min-width:0; border-top:0; padding-top:0; }
+ .clue-grid { gap:8px; }
+ .three-clues .clue strong { font-size:18px; }
+ .answer-node { display:flex; align-items:center; justify-content:center; width:min(240px,100%); }
+}
+@container app (max-height:480px) and (max-width:559px) {
+ .demo-note { font-size:8px; }
+}
+html[data-keyboard='open'] .game-paper { justify-content:flex-start; gap:8px; overflow-y:auto; overscroll-behavior:contain; scroll-padding-block:8px; scrollbar-width:thin; }
+html[data-keyboard='open'] .answer-form { min-height:0; }
+html[data-keyboard='open'] .game-page { margin-top:0; }
+html[data-keyboard='open'] .site-shell { grid-template-rows:0px minmax(0,1fr); }
+html[data-keyboard='open'] .site-header { transform:translateY(-100%); opacity:0; pointer-events:none; }
